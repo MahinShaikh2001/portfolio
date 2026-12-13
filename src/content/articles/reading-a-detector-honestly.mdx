@@ -1,0 +1,9 @@
+<p className="draft-note">These are working notes, not a finished article.</p>
+
+The floor-plan wall detector I trained reached roughly **0.78 mAP@50, 0.81 precision and 0.74 recall**. Notes on reading those numbers honestly:
+
+- **mAP@50** averages precision across recall levels, counting a detection as correct when its box overlaps the true wall by at least 50% (IoU ≥ 0.5). It is a forgiving threshold for long, thin objects like walls.
+- **Precision above recall** means detections are usually right, but some walls are missed. For coverage planning, a missed wall can matter more than a false one, so the operating threshold should be chosen for the downstream task, not for the headline metric.
+- **A small, custom dataset** means these numbers describe that dataset. Mosaic, MixUp and HSV augmentation helped with variety, but they don't replace real drawings from new sources.
+
+The [floor-plan detection explainer](/lab/floorplan-vision) lets you move the confidence threshold over example detections and watch precision and recall trade off.

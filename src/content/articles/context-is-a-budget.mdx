@@ -1,0 +1,19 @@
+Long conversations are where LLM applications quietly get expensive and quietly get worse. Replaying the whole transcript on every turn grows the prompt without bound, raises cost per message and, past a point, makes answers less focused rather than more.
+
+I treat context as **a budget to spend**, not a transcript to replay.
+
+## Three tiers of memory
+
+- **State** holds the facts the system must never forget: where the conversation is in its flow, the job being described, the identifiers involved. It lives in the database, not in the prompt history.
+- **Recent turns** give the model conversational texture: what was just asked, what was just answered. They are kept within a token budget and trimmed from the oldest side.
+- **Everything else** is dropped. If a fact matters later, it should have been promoted into state.
+
+## Budgeting in practice
+
+Before each model call, estimate the tokens for the system prompt, the state summary and the turns, then trim history until the total fits. This keeps cost predictable per message, which matters when an assistant handles many conversations at once.
+
+In the [telematics assistant](/projects/telematics-rag), the same idea appears as per-user memory with TTL expiry and a token budget, protected by locks because many users hit the service at the same time. One detail that paid off there: **error context carry-over**. When a user is troubleshooting a fault code, that code stays in memory so a follow-up like "what about now?" is still answered in context.
+
+## The rule of thumb
+
+If you would be upset to lose a piece of information, it belongs in state. If you would not, it can be trimmed. The prompt is a view over state, not the state itself.

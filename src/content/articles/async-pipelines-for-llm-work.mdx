@@ -1,0 +1,10 @@
+<p className="draft-note">These are working notes, not a finished article.</p>
+
+LLM calls are slow, rate-limited and occasionally fail. Document processing multiplies all three. Notes so far:
+
+- **Never hold a request open for LLM work.** Accept the job, return an identifier, process on a worker (Celery with Redis as the broker), and report progress.
+- **Classify provider errors.** Rate limits and transient model errors deserve retries with backoff; quota exhaustion on one provider deserves a fallback to another, not a retry.
+- **Make progress observable.** Long jobs with real-time progress feel reliable even when they are slow.
+- **Idempotent job steps** make retries safe after a worker restart.
+
+The [provider fallback lab](/lab/llm-orchestration) simulates the retry and fallback policy.

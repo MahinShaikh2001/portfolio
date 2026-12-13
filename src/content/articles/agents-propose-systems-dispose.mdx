@@ -1,0 +1,26 @@
+The most useful sentence I have for agent design is this: **the model proposes; the system disposes.**
+
+A language model is a remarkable interpreter. Give it an informal WhatsApp message ("can someone look at the leak under my sink tomorrow?") and it will recover the intent, the job category, the urgency and the timing far better than any rule set I could write. That is exactly the part of the problem it should own.
+
+What it should not own is the database.
+
+## The failure mode
+
+The tempting design is to give the model a broad tool ("run this query") or a long list of tools available at all times, and trust it to choose well. It usually will. But "usually" is the wrong standard for a system that books jobs and moves money. A single hallucinated argument, a tool called in the wrong state, or a duplicated webhook replayed into the same action is enough to corrupt a record that a person is relying on.
+
+## What goes in between
+
+In the [home-services platform](/projects/home-service-agents), the assistants run inside a hybrid architecture:
+
+1. **A deterministic state machine** knows where each conversation is in its business flow. It is the authority on what is allowed to happen next.
+2. **The LLM interprets and plans.** It classifies intent, extracts details and proposes a reply and an action.
+3. **A state-scoped action registry** lists the only actions available in the current state, each with a typed argument schema. The model picks from that list; it never writes SQL.
+4. **Validation and idempotency** run before execution. Arguments are checked against the schema, sensitive fields are simply not reachable, and repeated requests do not repeat effects.
+
+The result is a system where the model can be creative in understanding people while the actions it triggers stay boring, predictable and testable.
+
+## Why this scales better than a smarter prompt
+
+Prompts drift and models change. A registry of allowed actions is code: it can be reviewed, versioned and covered by tests. When a new capability is needed, it is added as a new action with its own schema and tests. That is slower than writing one more paragraph of prompt, and deliberately so.
+
+You can watch this pattern work, and fail safely, in the [agentic action simulator](/lab/agentic-simulator) and the [reliability inspector](/lab/reliability-inspector).

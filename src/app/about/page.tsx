@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/site/JsonLd";
+import { profile, pillars, education } from "@/content/profile";
+import { pageMeta, profilePageJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = pageMeta({
+  title: "About — Applied AI Engineer in Ahmedabad, India",
+  description:
+    "Mohamad Mahin Shaikh builds production LLM applications, agentic workflows, RAG systems and computer vision as reliable Python/FastAPI services. About three years of experience; open to remote roles.",
+  path: "/about",
+});
+
+const principles = [
+  ["The model proposes; the system decides.", "LLMs are excellent interpreters and planners. Execution belongs to code that validates, authorises and can be tested."],
+  ["Reliability is a feature.", "Deduplication, idempotency, retries, fallbacks and tests are what turn a demo into something a business can run on."],
+  ["Measure honestly.", "A wall detector at ≈0.78 mAP@50 is reported as exactly that, with what precision and recall say about where it fails."],
+  ["Ship the boring parts well.", "Queues, progress tracking, auth and API contracts decide whether an AI feature survives contact with real users."],
+];
+
+export default function AboutPage() {
+  return (
+    <>
+      <JsonLd data={profilePageJsonLd("/about")} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "About", path: "/about" }])} />
+      <section data-theme="dark" data-ground="obsidian" className="border-b border-rule pb-16 pt-28">
+        <div className="shell grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <p className="mb-3 text-ink-2">{profile.title}</p>
+            <h1 className="h1">{profile.name}</h1>
+            <div className="mt-7 max-w-[58ch] space-y-5 text-ink-2">
+            <p className="text-[length:var(--step-1)] leading-snug text-ink">
+              I build production AI systems from {profile.location.city}, {profile.location.country}.
+            </p>
+            <p>{profile.summary}</p>
+            <p>
+              At <Link href="/experience" className="link text-ink">Impero</Link> I build GenAI and agentic systems: WhatsApp assistants that do real marketplace work, and a document intelligence API that reads seven kinds of files through three LLM providers. Before that, at Uffizio, I worked across telematics analytics, retrieval-augmented support and computer vision, including training a YOLOv8x model for floor plans.
+            </p>
+            <p>
+              I studied computer applications at {education[0].institution} (BCA and MCA, {education[0].start} to {education[0].end}). I speak English, Hindi and Gujarati. I&apos;m open to remote roles building applied AI in production.
+            </p>
+            </div>
+          </div>
+          <div className="article-notes">
+            <h2 className="h3">Work in context</h2>
+            <ol className="mt-5 divide-y divide-rule">
+              <li className="py-4"><strong className="block">Conversational AI</strong><Link className="link text-ink-2" href="/projects/home-service-agents">Shared webhook, isolated assistant state and authorized actions</Link></li>
+              <li className="py-4"><strong className="block">Document intelligence</strong><Link className="link text-ink-2" href="/projects/learning-document-pipeline">Provider fallback, asynchronous processing and hybrid search</Link></li>
+              <li className="py-4"><strong className="block">Computer vision</strong><Link className="link text-ink-2" href="/projects/floorplan-cv">Wall detection evaluation, precision and recall</Link></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <div className="shell">
+
+        <section aria-labelledby="principles" className="py-20">
+          <h2 id="principles" className="h2 max-w-[18ch]">
+            How I work
+          </h2>
+          <ul className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
+            {principles.map(([h, b]) => (
+              <li key={h} className="border-t-2 border-ink pt-5">
+                <h3 className="h3">{h}</h3>
+                <p className="mt-2 max-w-[48ch] text-ink-2">{b}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="focus" className="border-t border-rule py-16">
+          <h2 id="focus" className="h2">
+            Where I focus
+          </h2>
+          <dl className="mt-8 divide-y divide-rule">
+            {pillars.map((p) => (
+              <div key={p.id} className="grid gap-2 py-6 md:grid-cols-[0.8fr_1.2fr]">
+                <dt className="h3">{p.name}</dt>
+                <dd className="text-ink-2">{p.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+    </>
+  );
+}

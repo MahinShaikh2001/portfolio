@@ -1,0 +1,10 @@
+import { chromium } from "@playwright/test";
+const [url, js] = process.argv.slice(2);
+const b = await chromium.launch({ channel: "chrome", args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+p.on("console", (m) => console.log("[console." + m.type() + "]", m.text().slice(0, 400)));
+p.on("pageerror", (e) => console.log("[pageerror]", e.message));
+await p.goto(url, { waitUntil: "networkidle" });
+await p.waitForTimeout(5000);
+console.log(JSON.stringify(await p.evaluate(js)));
+await b.close();

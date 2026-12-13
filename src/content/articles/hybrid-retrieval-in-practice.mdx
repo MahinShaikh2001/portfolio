@@ -1,0 +1,22 @@
+Vector search is the default answer to "how do we search our documents?" It is a good default. It is not a complete answer.
+
+## Where embeddings lose
+
+Embeddings capture meaning, which is exactly what you want for questions like "how do I reset the device?" They are weaker on **exact tokens**: product codes, error identifiers, names, version numbers. Two error codes that differ by one digit can sit almost on top of each other in embedding space while meaning entirely different things.
+
+Keyword ranking (BM25 and its relatives) is the opposite: precise on exact terms, blind to paraphrase.
+
+## Four modes, one API
+
+The [curriculum document intelligence API](/projects/learning-document-pipeline) offers four search modes:
+
+- **Semantic**: embeddings and cosine similarity, for meaning.
+- **Keyword**: for exact terms.
+- **Hybrid**: both signals combined, which is the right default for most queries.
+- **Metadata**: filters over extracted metadata and labels, for structured narrowing ("only slide decks", "only this subject").
+
+Enrichment makes metadata search possible: every document is summarised, labelled and described during ingestion, using prompt templates that can differ per client.
+
+## Chunking matters more than the model
+
+Most retrieval failures I have debugged were chunking failures, not ranking failures: an answer split across two chunks, or a chunk so large its score was diluted. The [RAG playground](/lab/rag-playground) lets you change chunk size and overlap and watch the ranking change. It uses lexical ranking (BM25 and TF-IDF), labelled as such, but the chunking lesson carries over directly to embedding search.
