@@ -61,7 +61,7 @@ export type Contribution = {
   tech: string[];
   summary: string;
   labLinks: ProjectDemoLink[];
-  classification?: "Prototype" | "Engineering utility" | "Project overview";
+  classification?: "Prototype" | "Engineering utility" | "Project component" | "Project overview";
   technicalNotes?: readonly string[];
   source: Source | "archive" | "reported";
 };
@@ -581,12 +581,14 @@ export const contributions: Contribution[] = [
     slug: "indoor-positioning",
     kind: "contribution",
     name: "Indoor positioning support",
-    tagline: "Router placement and positioning built on floor-plan understanding",
+    tagline: "A router-placement prototype and a separate wall-aware coverage example",
     company: "Uffizio",
     pillars: ["ml-cv", "data"],
     domains: ["Computer Vision", "Geospatial"],
-    tech: ["YOLOv8", "OpenCV"],
-    summary: "Worked on a router-placement prototype downstream of the wall detector. It accepts a floor-plan image, extracts wall information and proposes indoor placement candidates.",
+    tech: ["Python", "FastAPI", "OpenCV", "NumPy", "LLM APIs"],
+    summary: "The archived router-placement prototype accepts a floor-plan image and router settings. It decodes the image, requests placement guidance and generates random candidate coordinates within the image dimensions.",
+    classification: "Prototype",
+    technicalNotes: ["The archived prototype uses random coordinates as placeholders. The separate browser example computes wall-aware coverage and estimates a position from simulated signal readings."],
     labLinks: [{ slug: "indoor-positioning", label: "Router placement heatmap" }, { slug: "floorplan-vision", label: "Scan a floor plan for walls" }],
     source: "detailed",
   },

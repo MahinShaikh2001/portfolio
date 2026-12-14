@@ -6,6 +6,24 @@ type Workflow = {
 };
 
 export const contributionWorkflows: Readonly<Record<string, Workflow>> = {
+  "documentation-indexing": {
+    input: "A sitemap and documentation pages associated with the fleet-support knowledge base.",
+    steps: ["Discover the page URLs and fetch the pages in parallel.", "Extract meaningful page text and save a structured corpus with its source URLs.", "Encode the collected content offline so retrieval can rank documents without crawling during a question."],
+    output: "A local dataset for retrieval with stored text, source metadata and embeddings.",
+    demo: "Build a browser index over fictional pages, then search it to see ranked passages and their sources.",
+  },
+  "device-inventory-export": {
+    input: "Recent daily telemetry partitions with device identifiers, duplicate readings and missing identifiers.",
+    steps: ["Visit the two most recent dated telemetry partitions.", "Extract distinct device identifiers, skip missing values and track identifiers already written.", "Write the resulting inventory to CSV for downstream review."],
+    output: "One row for each unique nonempty device identifier observed in the processed partitions.",
+    demo: "Change the sample window to see how repeated and missing identifiers affect the exported rows.",
+  },
+  "report-insight-publishing": {
+    input: "A saved report definition and the output returned by the analytics runner.",
+    steps: ["Fetch the selected report definition and request computed rows.", "Format headings, units and durations and request a structured narrative for the result.", "Render tables and formatted insight sections into an HTML report."],
+    output: "A readable report with metric tables and structured commentary.",
+    demo: "Switch between sample periods and show or hide the generated summary. Figures come from the same displayed inputs.",
+  },
   "engine-health": {
     input: "Vehicle telemetry that describes how the engine is operating.",
     steps: ["Represent readings as numeric observations.", "Group similar operating patterns with KMeans, where each cluster has a centroid.", "Inspect observations that sit away from the normal operating groups."],
@@ -19,9 +37,9 @@ export const contributionWorkflows: Readonly<Record<string, Workflow>> = {
     demo: "Switch between similar and different probes, then move the threshold and watch when the decision changes.",
   },
   "indoor-positioning": {
-    input: "A floor-plan image and the wall geometry extracted by the upstream detector.",
-    steps: ["Read the wall locations from the floor plan.", "Use those locations to evaluate candidate router positions.", "In the browser example, model distance and wall loss, then estimate position from three simulated readings."],
-    output: "Candidate router locations in the project prototype. The browser adds a coverage heatmap, probe readings and position error.",
+    input: "A floor-plan image and router settings in the archive prototype. The browser exercise also uses wall geometry.",
+    steps: ["Decode the uploaded image and collect router settings.", "The archived service requests placement guidance and generates placeholder points within the image.", "The browser exercise models distance and wall loss, then estimates position from three simulated readings."],
+    output: "Placement suggestions and candidate coordinates in the archived prototype. The browser exercise shows a heatmap, probe readings and position error.",
     demo: "Switch between reference and detected walls, move a router, and compare the estimated point with your selected location.",
   },
   "fuel-anomaly": {

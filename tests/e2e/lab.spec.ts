@@ -118,7 +118,7 @@ test("the generated vectors and keyboard threshold change the match decision", a
   await expect(page.getByRole("status").filter({ hasText: "Cosine similarity" })).toContainText("Match");
 });
 
-test("the seven archive examples recalculate when their controls change", async ({ page }) => {
+test("the existing archive examples recalculate when their controls change", async ({ page }) => {
   await page.goto("/lab/engineering-workbench");
   const stops = page.getByRole("region", { name: "Vehicle Stop Detection" });
   await stops.getByRole("slider", { name: "Neighbourhood radius" }).press("Home");
@@ -147,6 +147,26 @@ test("the seven archive examples recalculate when their controls change", async 
   const structure = page.getByRole("region", { name: "Repository Structure Inventory" });
   await structure.getByRole("slider").press("End");
   await expect(structure.getByText("src/api/handlers.py")).toBeVisible();
+});
+
+test("archive workflow demos build an index, deduplicate devices and render a report", async ({ page }) => {
+  await page.goto("/lab/engineering-workbench");
+  const indexing = page.getByRole("region", { name: "Documentation Ingestion and Indexing" });
+  await indexing.getByRole("button", { name: "Build sample index" }).click();
+  await expect(indexing.getByRole("status")).toHaveText("3 pages indexed");
+  await indexing.getByLabel("Documentation query").fill("missed acknowledgement");
+  await expect(indexing.getByRole("list", { name: "Ranked support pages" }).getByText("Delivery retries")).toBeVisible();
+
+  const devices = page.getByRole("region", { name: "Telematics Device Inventory Export" });
+  await expect(devices.getByText("4 unique devices", { exact: false })).toBeVisible();
+  await devices.getByRole("slider", { name: "Daily partitions" }).press("Home");
+  await expect(devices.getByRole("list", { name: "Sample CSV rows" }).getByRole("listitem")).toHaveCount(2);
+
+  const reporting = page.getByRole("region", { name: "Analytics Report Publishing" });
+  await reporting.getByLabel("Report period").selectOption("1");
+  await expect(reporting.getByRole("heading", { name: "May fleet report" })).toBeVisible();
+  await reporting.getByRole("checkbox", { name: "Show summary" }).uncheck();
+  await expect(reporting.getByText("Average downtime", { exact: false })).toBeHidden();
 });
 
 test("scan results feed the indoor signal coverage demo", async ({ page }) => {

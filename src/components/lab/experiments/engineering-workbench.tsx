@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { archiveProjects, workbenchSectionId } from "@/content/archive-projects";
-import { Slider } from "@/components/ui/controls";
+import { Button, Slider } from "@/components/ui/controls";
 import { BM25 } from "@/lib/retrieval";
 import { clusterStops } from "@/lib/ml/stop-clusters";
 
@@ -135,7 +135,95 @@ function Structure() {
   );
 }
 
+const supportPages = [
+  { id: "position", title: "Position reporting", text: "A position update contains a timestamp, latitude, longitude and satellite status.", path: "/guides/position" },
+  { id: "temperature", title: "Temperature alarms", text: "A temperature probe triggers an alarm when a reading crosses the configured threshold.", path: "/guides/temperature" },
+  { id: "retry", title: "Delivery retries", text: "A missed acknowledgement starts a retry. The receiver checks the event identifier before accepting it.", path: "/guides/delivery" },
+];
+
+function DocumentationIndex() {
+  const [index, setIndex] = useState<BM25<(typeof supportPages)[number]> | null>(null);
+  const [query, setQuery] = useState("position latitude");
+  const results = index && query.trim() ? index.search(query, supportPages.length) : [];
+  return (
+    <div className="grid gap-3">
+      <p className="text-sm text-ink-2">Index three fictional support pages, then search the extracted text.</p>
+      <div><Button onClick={() => setIndex(new BM25(supportPages))}>Build sample index</Button></div>
+      <p role="status" className="text-sm">{index ? "3 pages indexed" : "3 pages ready to index"}</p>
+      <label className="grid gap-2 text-sm">Documentation query
+        <input value={query} onChange={(event) => setQuery(event.target.value)} className="min-h-11 w-full rounded-md border border-rule bg-bg px-3" />
+      </label>
+      {index && (
+        <ol aria-label="Ranked support pages" className="grid gap-2">
+          {results.map(({ doc, score }) => (
+            <li key={doc.id} className="rounded-md border border-rule bg-bg p-3 text-sm">
+              <strong>{doc.title}</strong> · <span className="font-mono">{score.toFixed(2)}</span>
+              <p className="mt-1 text-ink-2">{doc.text}</p>
+              <p className="mt-1 font-mono text-xs text-ink-3">{doc.path}</p>
+            </li>
+          ))}
+          {results.length === 0 && <li className="text-sm text-ink-2">No matching pages.</li>}
+        </ol>
+      )}
+    </div>
+  );
+}
+
+const devicePartitions = [
+  { label: "Latest", ids: ["Device A", "Device A", "Device B", null] },
+  { label: "Previous", ids: ["Device A", "Device C", "Device D", null] },
+];
+
+function DeviceInventory() {
+  const [days, setDays] = useState(2);
+  const selected = devicePartitions.slice(0, days);
+  const rows = selected.flatMap(({ ids }) => ids);
+  const valid = rows.filter((value): value is string => value !== null);
+  const identifiers = Array.from(new Set(valid));
+  return (
+    <div className="grid gap-3">
+      <Slider label="Daily partitions" min={1} max={2} value={days} onChange={setDays} />
+      <p aria-live="polite" className="text-sm">{identifiers.length} unique devices · {valid.length - identifiers.length} duplicates · {rows.length - valid.length} missing identifiers</p>
+      <ul aria-label="Sample CSV rows" className="rounded-md border border-rule bg-bg p-3 font-mono text-sm">
+        {identifiers.map((id) => <li key={id}>{id}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+const reportPeriods = [
+  { name: "April", vehicles: 14, downtime: 95 },
+  { name: "May", vehicles: 19, downtime: 64 },
+];
+
+function ReportPublishing() {
+  const [period, setPeriod] = useState(0);
+  const [summary, setSummary] = useState(true);
+  const { name, vehicles, downtime } = reportPeriods[period];
+  return (
+    <div className="grid gap-3">
+      <label className="grid gap-2 text-sm">Report period
+        <select value={period} onChange={(event) => setPeriod(Number(event.target.value))} className="min-h-11 rounded-md border border-rule bg-bg px-3">
+          {reportPeriods.map(({ name }, index) => <option key={name} value={index}>{name}</option>)}
+        </select>
+      </label>
+      <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={summary} onChange={(event) => setSummary(event.target.checked)} /> Show summary</label>
+      <article aria-label="Sample rendered report" className="rounded-md border border-rule bg-bg p-4">
+        <h4 className="font-semibold">{name} fleet report</h4>
+        <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
+          <div><dt>Vehicles processed</dt><dd className="font-mono">{vehicles}</dd></div>
+          <div><dt>Downtime</dt><dd className="font-mono">{Math.floor(downtime / 60)}h {downtime % 60}m</dd></div>
+        </dl>
+        {summary && <p className="mt-3 border-t border-rule pt-3 text-sm text-ink-2">Average downtime was {(downtime / vehicles).toFixed(1)} minutes per vehicle.</p>}
+      </article>
+    </div>
+  );
+}
+
 const previews = {
+  "documentation-indexing": <DocumentationIndex />,
+  "device-inventory-export": <DeviceInventory />,
+  "report-insight-publishing": <ReportPublishing />,
   "gps-stop-detection": <Stops />,
   "protocol-document-matching": <References />,
   "fleet-billing-exports": <Rollup label="Billing snapshot" options={["April", "May"]} unit="vehicles" rows={(selected) => billing.filter((row) => row.snapshot === selected).map((row) => [row.tier, row.vehicles])} />,

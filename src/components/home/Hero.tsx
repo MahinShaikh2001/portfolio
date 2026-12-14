@@ -17,6 +17,7 @@ export function Hero() {
         <div className="hero-actions">
           <a href="#work" className="hero-primary">View case studies <span aria-hidden>↓</span></a>
           <a href="#demo" className="hero-lab">Try a live demo <span aria-hidden>↓</span></a>
+          <a href="#skill-showcase" className="hero-lab">Explore skills <span aria-hidden>↓</span></a>
         </div>
       </div>
       <div className="shell hero-footer">

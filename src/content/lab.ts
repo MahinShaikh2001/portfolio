@@ -31,7 +31,7 @@ export const experiments: LabExperiment[] = [
     name: "Engineering utilities workbench",
     area: "Data",
     modes: ["computed"],
-    summary: "Cluster a GPS trace, rank fictional protocol references, summarize fleet and team records, and inspect mock repository inventories.",
+    summary: "Cluster GPS traces, index sample documentation, reconcile device inventories, render reports and explore developer tools on synthetic data.",
     explains: "How the underlying algorithms and reporting steps work on small, inspectable inputs.",
     projects: archiveProjects.map(({ slug }) => slug),
     limitations: "Generated fixtures only. Document ranking is lexical, and the repository exercises compare mock inventories without accessing external systems or local files.",

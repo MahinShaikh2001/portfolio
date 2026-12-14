@@ -18,23 +18,28 @@ export function ProjectExplorer() {
   const [pillar, setPillar] = useState<PillarId | "all">("all");
   const [domain, setDomain] = useState("all");
   const [tech, setTech] = useState("all");
+  const [query, setQuery] = useState("");
 
-  const list = useMemo(
-    () =>
-      allProjects.filter(
+  const list = useMemo(() => {
+    const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    return allProjects.filter(
         (p) =>
           (pillar === "all" || p.pillars.includes(pillar)) &&
           (domain === "all" || p.domains.includes(domain)) &&
-          (tech === "all" || p.tech.includes(tech)),
-      ),
-    [pillar, domain, tech],
-  );
+          (tech === "all" || p.tech.includes(tech)) &&
+          terms.every((term) => [p.name, p.tagline, p.company, ...p.tech, ...p.domains, ...(p.kind === "contribution" ? [p.summary] : p.skills)].join(" ").toLowerCase().includes(term)),
+      );
+    }, [pillar, domain, tech, query]);
 
   const select = "min-h-11 w-full rounded-full border border-rule-strong bg-bg px-3 text-ink";
 
   return (
     <div className="shell">
       <div className="grid gap-4 py-6">
+        <label className="grid max-w-xl gap-1.5 text-sm text-ink-2">
+          Search projects
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try Cassandra, DBSCAN or reporting" className={select} />
+        </label>
         <div role="group" aria-label="Filter by AI specialisation" className="flex flex-wrap gap-2">
           {[{ id: "all" as const, name: "Everything" }, ...pillars].map((p) => (
             <button
@@ -76,8 +81,8 @@ export function ProjectExplorer() {
       <ul className="space-y-4 pb-20">
         {list.length === 0 && (
           <li className="py-16 text-ink-2">
-            No project matches all three filters.{" "}
-            <button type="button" className="underline decoration-signal underline-offset-4" onClick={() => { setPillar("all"); setDomain("all"); setTech("all"); }}>
+            No projects match your search and filters.{" "}
+            <button type="button" className="underline decoration-signal underline-offset-4" onClick={() => { setPillar("all"); setDomain("all"); setTech("all"); setQuery(""); }}>
               Clear filters
             </button>
           </li>

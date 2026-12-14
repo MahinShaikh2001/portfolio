@@ -1,7 +1,7 @@
 # Mahin — Intelligence in Motion
 
 Interactive portfolio for **Mohamad Mahin Shaikh**, Applied AI Engineer (Ahmedabad, India; open to
-remote roles). The site presents five case studies, four additional ML contributions, seven archive-backed engineering projects, two further project overviews, an evidence-linked skills
+remote roles). The site presents five case studies, four additional ML contributions, ten archive-backed projects and components, two further project overviews, an evidence-linked skills
 graph, eighteen browser-based AI/ML lab experiments, an architecture explorer, articles, and a local
 "Ask Mahin" assistant. None of it needs a backend, an API key or paid services.
 

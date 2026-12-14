@@ -25,7 +25,7 @@ for (const project of allProjects) {
       await expect(page.getByRole("region", { name: "Experiment" })).toBeVisible();
       if (demo.section) {
         await expect(page.locator(`#${demo.section}`)).toBeVisible();
-        await expect(page.locator(`#${demo.section}`).getByRole("heading")).toBeInViewport();
+        await expect(page.locator(`#${demo.section}`).getByRole("heading", { level: 3, name: project.name, exact: true })).toBeInViewport();
       }
       await page.goto(path);
     }
@@ -55,6 +55,15 @@ test("the two anonymized examples show generated artwork and lead to their runna
     await region.getByRole("link", { name: "Try this workflow" }).click();
     await expect(page).toHaveURL(new RegExp(`/lab/${lab}$`));
   }
+});
+
+test("project search finds a utility and links to its demonstrated skills", async ({ page }) => {
+  await page.goto("/projects");
+  await page.getByRole("searchbox", { name: "Search projects" }).fill("Telematics Device Inventory Export");
+  await expect(page.getByText(/Showing 1 of/)).toBeVisible();
+  await page.getByRole("link", { name: "Telematics Device Inventory Export", exact: true }).click();
+  const skill = page.getByRole("list", { name: "Skills demonstrated" }).getByRole("link", { name: "Apache Cassandra" });
+  await expect(skill).toHaveAttribute("href", "/skills?q=Apache%20Cassandra");
 });
 
 test("floor-plan case study makes live wall detection discoverable and interactive", async ({ page }) => {

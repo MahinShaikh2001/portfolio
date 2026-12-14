@@ -3,6 +3,7 @@ import { Work } from "@/components/home/Work";
 import { RequestTrace } from "@/components/home/RequestTrace";
 import Link from "next/link";
 import { SkillWall } from "@/components/home/SkillWall";
+import { SkillShowcase } from "@/components/skills/SkillShowcase";
 import { CareerSection, Closing, LabSection, MoreMl, Pillars } from "@/components/home/HomeSections";
 import { JsonLd } from "@/components/site/JsonLd";
 import { profilePageJsonLd } from "@/lib/seo";
@@ -23,6 +24,7 @@ export default function HomePage() {
           <RequestTrace />
         </div>
       </section>
+      <SkillShowcase />
       <SkillWall />
       <MoreMl />
       <Pillars />

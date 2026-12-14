@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { allProjects } from "../../src/content/projects";
+import { skills } from "../../src/content/skills";
 
 function trackErrors(page: Page) {
   const errors: string[] = [];
@@ -12,6 +13,11 @@ test("home renders hero, project sections and career without errors", async ({ p
   const errors = trackErrors(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "Mohamad Mahin Shaikh" })).toBeVisible();
+  await page.getByRole("link", { name: "Explore skills", exact: true }).click();
+  await expect(page).toHaveURL(/#skill-showcase$/);
+  const showcase = page.getByRole("region", { name: "Skills in practice" });
+  await expect(showcase.getByRole("heading", { level: 3 })).toHaveCount(6);
+  await expect(showcase.getByRole("link", { name: "Try the browser wall scan" })).toHaveAttribute("href", "/projects/floorplan-cv#wall-scan");
   await page.getByRole("link", { name: "View case studies" }).click();
   await expect(page).toHaveURL(/#work$/);
   await expect(page.getByRole("heading", { name: "Messaging Agents for Home Services", level: 3 })).toBeVisible();
@@ -186,14 +192,14 @@ test("the skill index understands expanded technical terms and project filters",
   await page.goto("/skills");
   const search = page.getByRole("searchbox", { name: "Search skills or projects" });
   await search.fill("retrieval augmented generation");
-  await expect(page.getByText("1 of 64 skills")).toBeVisible();
+  await expect(page.getByText(`1 of ${skills.length} skills`)).toBeVisible();
   const row = page.getByRole("listitem").filter({ hasText: "RAG" }).filter({ has: page.getByRole("link", { name: "Curriculum Document Intelligence" }) });
   await expect(row.getByRole("link", { name: "Fleet Diagnostics with Retrieval" })).toBeVisible();
   await search.fill("tool calling");
   await page.getByRole("combobox", { name: "Project", exact: true }).selectOption("learning-document-pipeline");
   await expect(page.getByText("No matching skills.", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: "Clear filters" }).click();
-  await expect(page.getByText("64 of 64 skills")).toBeVisible();
+  await expect(page.getByText(`${skills.length} of ${skills.length} skills`)).toBeVisible();
 });
 
 test("case-study steps expose stage-specific technical details", async ({ page }) => {

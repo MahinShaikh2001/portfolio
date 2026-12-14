@@ -8,6 +8,7 @@ import { getExperiment } from "@/content/lab";
 import { engineeringNotes } from "@/content/engineering";
 import { caseDetails } from "@/content/case-details";
 import { contributionWorkflows } from "@/content/contribution-workflows";
+import { skills } from "@/content/skills";
 import { PageHeader } from "@/components/site/PageHeader";
 import { ExperimentHost } from "@/components/lab/ExperimentHost";
 import { ArchitectureDiagram } from "@/components/arch/ArchitectureDiagram";
@@ -44,6 +45,11 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
+const componentsByProject: Readonly<Record<string, readonly string[]>> = {
+  "analytics-report-engine": ["report-insight-publishing"],
+  "telematics-rag": ["documentation-indexing", "device-inventory-export"],
+};
+
 export default function CaseStudyPage({ params }: PageProps<"/projects/[slug]">) {
   // URL data is read inside Suspense so the shared navigation shell stays instant;
   // every slug is still fully prerendered at build time via generateStaticParams.
@@ -56,6 +62,7 @@ export default function CaseStudyPage({ params }: PageProps<"/projects/[slug]">)
 
 function ContributionPage({ project }: { project: Contribution }) {
   const workflow = contributionWorkflows[project.slug];
+  const linkedSkills = skills.filter(({ projects }) => projects.includes(project.slug));
   return (
     <article>
       <PageHeader title={project.name} lede={project.tagline} crumbs={[
@@ -91,6 +98,13 @@ function ContributionPage({ project }: { project: Contribution }) {
           </dl>
           {project.technicalNotes && <ul className="mt-5 list-disc space-y-3 pl-5 text-ink-2">{project.technicalNotes.map((note) => <li key={note}>{note}</li>)}</ul>}
           <p className="mt-5 text-sm text-ink-3"><strong>Technologies</strong> · {project.tech.join(" · ")}</p>
+          {linkedSkills.length > 0 && (
+            <ul aria-label="Skills demonstrated" className="mt-4 flex flex-wrap gap-2">
+              {linkedSkills.map(({ name }) => (
+                <li key={name}><Link className="inline-flex rounded-full border border-rule px-3 py-1.5 text-sm hover:border-signal" href={`/skills?q=${encodeURIComponent(name)}`}>{name}</Link></li>
+              ))}
+            </ul>
+          )}
         </Section>
         <Section id="demos" title="Browser demos">
           <p className="mb-5 text-ink-2">{workflow.demo}</p>
@@ -268,6 +282,21 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
             ))}
           </div>
         </Section>
+        {componentsByProject[p.slug] && (
+          <Section id="related-components" title="Related engineering work">
+            <ul className="grid gap-4">
+              {componentsByProject[p.slug].map((componentSlug) => {
+                const project = getProject(componentSlug);
+                return project && (
+                  <li key={componentSlug}>
+                    <Link href={`/projects/${componentSlug}`} className="link font-semibold">{project.name}</Link>
+                    <p className="mt-1 text-sm text-ink-2">{project.tagline}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </Section>
+        )}
 
         <Section id="challenges" title="Engineering challenges">
           <div className="space-y-6">
