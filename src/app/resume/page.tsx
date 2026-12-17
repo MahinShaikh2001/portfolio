@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function ResumePage() {
   return (
     <>
-      <PageHeader title="Résumé" lede="The current one-page résumé. Contact details are limited to email and LinkedIn." crumbs={[{ name: "Résumé", path: "/resume" }]}>
+      <PageHeader title="Résumé" lede="My current two-page résumé." crumbs={[{ name: "Résumé", path: "/resume" }]}>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={profile.resumePath} download className="inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-medium text-signal-ink">
             Download PDF
@@ -25,7 +25,7 @@ export default function ResumePage() {
           </a>
         </div>
       </PageHeader>
-      <div className="shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="shell grid gap-8 pb-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <section aria-labelledby="summary" className="border-t border-rule pt-10">
           <h2 id="summary" className="h3">
             At a glance
@@ -47,16 +47,18 @@ export default function ResumePage() {
         </section>
         {/* A rendered image of the public PDF: inline PDF viewers are missing on most phones. */}
         <div className="border-t border-rule pt-10">
-          <a href={profile.resumePath} className="group block" aria-label="Open the résumé PDF">
-            <Image
-              src="/resume/resume-preview.webp"
-              alt="Page one of the résumé."
+          {[{ image: "resume-preview.webp", page: 1 }, { image: "resume-preview-2.webp", page: 2 }].map(({ image, page }) => (
+            <a key={page} href={`${profile.resumePath}#page=${page}`} className="group mb-5 block" aria-label={`Open résumé PDF, page ${page}`}>
+              <Image
+              src={`/resume/${image}`}
+              alt={`Page ${page} of the résumé.`}
               width={1100}
               height={1424}
               sizes="(min-width: 1024px) 55vw, 100vw"
               className="h-auto w-full rounded-md border border-rule shadow-[0_30px_80px_-30px_rgb(0_0_0/0.7)] transition-transform duration-300 group-hover:-translate-y-1"
-            />
-          </a>
+              />
+            </a>
+          ))}
           <p className="mt-3 text-sm text-ink-3">Preview image. The PDF has selectable text.</p>
         </div>
       </div>

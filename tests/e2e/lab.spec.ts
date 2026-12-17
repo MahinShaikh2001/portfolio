@@ -88,7 +88,7 @@ test("the repair walkthrough plays, pauses, resumes and reaches its final state"
   await expect(status).toHaveText(pausedStatus);
   await page.getByRole("button", { name: "Resume walkthrough" }).click();
   await expect(page.getByText("Invoice I-104 · €85")).toBeVisible({ timeout: 16_000 });
-  await expect(page.getByRole("button", { name: "Replay walkthrough" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start walkthrough again" })).toBeVisible();
 });
 
 test("document intelligence extracts curriculum cues, indexes the lesson and opens a local text file", async ({ page }) => {

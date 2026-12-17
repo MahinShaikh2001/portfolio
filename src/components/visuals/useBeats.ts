@@ -1,58 +1,73 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useState, type RefObject } from "react";
 import { useReducedMotion } from "@/lib/prefs";
 
-/** Render the final frame on the server, then offer automatic, timed, or manual playback. */
+/** Loop in view. Keep the result visible offscreen, while paused, or with reduced motion. */
 export function useBeats(ref: RefObject<HTMLElement | null>, count: number, ms: number) {
-  const started = useRef(false);
   const reduced = useReducedMotion();
   const [beat, setBeat] = useState(count);
   const [run, setRun] = useState(0);
-  const [mode, setMode] = useState<"idle" | "timed" | "manual">("idle");
-  const playing = mode === "timed" && !reduced && beat < count;
-  const manual = mode === "manual" && reduced;
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [manualMode, setManualMode] = useState(false);
+  const looping = inView && !reduced && !paused;
+  const playing = looping && beat < count;
+  const manual = manualMode && reduced;
   const current = playing || manual ? beat : count;
 
   const stop = useCallback(() => {
-    setMode("idle");
+    setPaused(true);
+    setManualMode(false);
     setBeat(count);
   }, [count]);
 
   const play = useCallback(() => {
-    started.current = true;
     if (reduced) {
-      setMode("manual");
       if (count === 1 && manual) stop();
-      else setBeat(current >= count ? 1 : current + 1);
+      else {
+        setManualMode(true);
+        setBeat(current >= count ? 1 : current + 1);
+      }
       return;
     }
-    setMode("timed");
+    setPaused(false);
     setBeat(0);
     setRun((value) => value + 1);
   }, [count, current, manual, reduced, stop]);
 
   useEffect(() => {
     const target = ref.current;
-    if (!target || reduced || started.current || !("IntersectionObserver" in window)) return;
+    if (!target || reduced) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const timer = window.setTimeout(() => setInView(true), 0);
+      return () => window.clearTimeout(timer);
+    }
     const ratio = Math.min(0.35, 170 / Math.max(170, target.getBoundingClientRect().height));
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || entry.intersectionRatio < ratio) return;
-      observer.disconnect();
-      if (!started.current) play();
+      setInView(entry.isIntersecting && entry.intersectionRatio >= ratio);
     }, { threshold: ratio });
     observer.observe(target);
     return () => observer.disconnect();
-  }, [play, reduced, ref]);
+  }, [reduced, ref]);
 
   useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => setBeat((frame) => Math.min(count, frame + 1)), ms);
-    return () => window.clearInterval(timer);
-  }, [count, ms, playing, run]);
+    if (!looping) return;
+    const timer = window.setTimeout(() => {
+      if (beat >= count) {
+        setBeat(0);
+        setRun((value) => value + 1);
+      } else {
+        setBeat(beat + 1);
+      }
+    }, beat >= count ? 1000 : ms);
+    return () => window.clearTimeout(timer);
+  }, [beat, count, looping, ms]);
 
   return {
     playing,
+    paused,
+    looping,
     manual,
     reduced,
     frame: current,

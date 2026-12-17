@@ -86,13 +86,13 @@
 
 /* Shared type scale. */
 :root {
-  --step--1: 0.9375rem;
+  --step--1: 1rem;
   --step-0: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
   --step-1: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
   --step-2: clamp(1.45rem, 1.25rem + 0.8vw, 2rem);
   --step-3: clamp(1.9rem, 1.35rem + 2.1vw, 3.4rem);
-  --step-4: clamp(2.35rem, 1.4rem + 4vw, 5.4rem);
-  --step-5: clamp(2.7rem, 0.9rem + 7.4vw, 9rem);
+  --step-4: clamp(2rem, 1.32rem + 3.4vw, 4.65rem);
+  --step-5: clamp(2.5rem, 1.3rem + 5.5vw, 6.6rem);
   --gutter: clamp(1.25rem, 0.5rem + 3.4vw, 4.5rem);
   --measure: 68ch;
 }
@@ -130,8 +130,8 @@ body {
 .display, .h1, .h2, .h3, .hero-headline, .work-feature-title, .work-row-title {
   font-family: var(--font-sans);
 }
-.display { font-size: var(--step-5); line-height: 0.96; letter-spacing: -0.04em; font-weight: 640; font-stretch: 112%; }
-.h1 { font-size: var(--step-4); line-height: 1; letter-spacing: -0.044em; font-weight: 760; }
+.display { font-size: var(--step-5); line-height: 1.04; letter-spacing: -0.04em; font-weight: 690; }
+.h1 { font-size: var(--step-4); line-height: 1.08; letter-spacing: -0.044em; font-weight: 760; }
 .h2 { font-size: var(--step-3); line-height: 1.06; letter-spacing: -0.032em; font-weight: 730; }
 .h3 { font-size: var(--step-2); line-height: 1.16; letter-spacing: -0.025em; font-weight: 720; }
 .lede { font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); max-width: 46ch; text-wrap: pretty; }
@@ -235,8 +235,8 @@ html[data-motion="reduced"] *::after {
 .hero-role { color: var(--signal); font-size: 0.96rem; font-weight: 760; }
 .hero-headline {
   margin-top: 0.8rem;
-  font-size: clamp(2.65rem, 6.1vw, 7rem);
-  line-height: 0.99;
+  font-size: clamp(2.5rem, 5.75vw, 6.5rem);
+  line-height: 1.04;
   letter-spacing: -0.072em;
   font-weight: 790;
 }
@@ -266,7 +266,7 @@ html[data-motion="full"] :is(.hero-artwork-light, .hero-atmosphere) { display: b
 }
 @media (max-width: 520px) {
   .hero-art { aspect-ratio: 1.55; }
-  .hero-headline { font-size: clamp(2.58rem, 11.4vw, 3.8rem); }
+  .hero-headline { font-size: clamp(2.2rem, 10.5vw, 3.6rem); }
   .hero-actions { column-gap: 0.95rem; }
 }
 

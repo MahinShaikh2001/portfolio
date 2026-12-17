@@ -6,6 +6,8 @@ export function PreviewControls({
   label: string;
   playback: {
     playing: boolean;
+    paused: boolean;
+    looping: boolean;
     reduced: boolean;
     manual: boolean;
     frame: number;
@@ -16,30 +18,26 @@ export function PreviewControls({
     stop: () => void;
   };
 }) {
-  const { playing, reduced, manual, frame, count, duration, run, play, stop } = playback;
+  const { playing, paused, looping, reduced, manual, frame, count, duration, run, play, stop } = playback;
   const stepped = count > 1;
   const manualLabel = stepped
     ? manual && frame < count ? "Next step" : "Step through"
     : manual ? "Clear highlight" : "Highlight result";
-  const action = reduced ? manualLabel : "Replay";
+  const action = reduced ? manualLabel : paused ? "Resume" : "Pause";
   return (
     <div className="preview-toolbar">
       <div>
         <span className="preview-label">{label}</span>
-        <p className="preview-status" aria-live={playing ? "off" : "polite"}>
-          {playing ? (stepped ? `Playing · ${frame} of ${count} steps` : "Playing preview")
+        <p className="preview-status" aria-live={looping ? "off" : "polite"}>
+          {looping ? "Playing automatically"
             : manual && stepped ? `Step ${frame} of ${count}`
             : manual ? "Result highlighted"
             : reduced ? "Reduced motion"
-            : "Result ready"}
+            : paused ? "Paused · showing result" : "Result ready"}
         </p>
       </div>
       <div className="preview-actions">
-        {playing && (
-          <button type="button" className="preview-action" aria-label={`Show result: ${label}`} onClick={stop}>Show result</button>
-        )}
-        <button type="button" className="preview-action" aria-label={`${action}: ${label}`} onClick={play}>
-          <span aria-hidden>{reduced ? "→" : "↻"}</span>
+        <button type="button" className="preview-action" aria-label={`${action}: ${label}`} onClick={reduced || paused ? play : stop}>
           {action}
         </button>
       </div>

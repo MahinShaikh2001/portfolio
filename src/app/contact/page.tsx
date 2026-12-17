@@ -33,7 +33,7 @@ export default function ContactPage() {
           </div>
           <div>
             <h2 className="h3">Résumé</h2>
-            <p className="mt-2 text-ink-2">The current one-page PDF.</p>
+            <p className="mt-2 text-ink-2">The current two-page PDF.</p>
             <a href={profile.resumePath} download className="mt-4 inline-block underline decoration-signal underline-offset-4">
               Download résumé (PDF)
             </a>

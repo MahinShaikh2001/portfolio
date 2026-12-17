@@ -55,28 +55,26 @@ test("hero artwork tracks the pointer and respects reduced motion", async ({ pag
   await expect(layer).toHaveCSS("transform", "none");
 });
 
-test("project previews replay and let readers skip to the result", async ({ page }) => {
+test("project previews loop in view and pause on the result", async ({ page }) => {
   await page.goto("/projects/home-service-agents#preview");
   const agent = page.locator("figure").filter({ hasText: "Repair request replay" });
   await agent.scrollIntoViewIfNeeded();
   await expect(agent).toHaveAttribute("data-playing", "true");
   await expect(agent).toHaveAttribute("data-playing", "false", { timeout: 6000 });
-  await agent.getByRole("button", { name: "Replay: Repair request replay" }).click();
   await expect(agent).toHaveAttribute("data-playing", "true");
-  await agent.getByRole("button", { name: "Show result: Repair request replay" }).click();
+  await agent.getByRole("button", { name: "Pause: Repair request replay" }).click();
   await expect(agent.getByText("Never reached the database")).toBeVisible();
+  await expect(agent.getByRole("button", { name: "Resume: Repair request replay" })).toBeVisible();
 
   await page.goto("/projects/telematics-rag#preview");
   const tracking = page.locator("figure").filter({ hasText: "Vehicle route and telemetry" });
   await tracking.scrollIntoViewIfNeeded();
   await expect(tracking).toHaveAttribute("data-playing", "true");
-  await expect(tracking).toHaveAttribute("data-playing", "false", { timeout: 6000 });
-  await expect(tracking.getByRole("button", { name: "Replay: Vehicle route and telemetry" })).toBeEnabled();
   // Sample each animation frame in the browser because the marker is removed when replay ends.
   const movement = await tracking.evaluate((figure) => new Promise<number>((resolve) => {
     let first: number | undefined;
     let distance = 0;
-    const end = performance.now() + 3000;
+    const end = performance.now() + 5500;
     function sample() {
       const x = figure.querySelector<SVGGElement>(".track-marker")?.getCTM()?.e;
       if (x !== undefined) {
@@ -86,7 +84,6 @@ test("project previews replay and let readers skip to the result", async ({ page
       if (distance > 15 || performance.now() >= end) resolve(distance);
       else requestAnimationFrame(sample);
     }
-    figure.querySelector<HTMLButtonElement>("button")?.click();
     requestAnimationFrame(sample);
   }));
   expect(movement).toBeGreaterThan(15);
@@ -266,7 +263,10 @@ test("architecture diagram nodes explain themselves", async ({ page }) => {
   await expect(page.getByText("No arbitrary SQL", { exact: false }).first()).toBeVisible();
 });
 
-test("only the current, redacted résumé is public", async ({ request }) => {
+test("only the current, redacted résumé is public", async ({ page, request }) => {
+  await page.goto("/resume");
+  await expect(page.getByRole("img", { name: "Page 1 of the résumé." })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Page 2 of the résumé." })).toBeVisible();
   const res = await request.get("/resume/Mohamad-Mahin-Shaikh-Resume.pdf");
   expect(res.status()).toBe(200);
   expect(res.headers()["content-type"]).toContain("pdf");

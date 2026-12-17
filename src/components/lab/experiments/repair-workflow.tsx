@@ -56,7 +56,7 @@ export default function RepairWorkflow() {
           {!reduced && walkthrough === "paused" && <Button onClick={() => setWalkthrough("playing")}>Resume walkthrough</Button>}
           {!reduced && !playing && walkthrough !== "paused" && (
             <Button onClick={() => { reset(); chooseSample(sample); setWalkthrough("playing"); }}>
-              {next ? "Play walkthrough" : "Replay walkthrough"}
+              {next ? "Play walkthrough" : "Start walkthrough again"}
             </Button>
           )}
           <Button onClick={reset}>Reset repair job</Button>
