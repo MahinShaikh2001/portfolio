@@ -55,10 +55,12 @@ export function SkillShowcase({ showIndex = false }: { showIndex?: boolean }) {
       </div>
       <ul className="mt-7 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {specialties.map(({ title, description, techniques, project, demo }) => (
-          <li key={title} className="flex min-w-0 flex-col rounded-xl border border-rule bg-bg-2 p-5 transition-colors hover:border-rule-strong md:p-6">
+          <li key={title} className="skill-showcase-card surface-card flex min-w-0 flex-col p-5 md:p-6">
             <h3 className="h3">{title}</h3>
             <p className="mb-3 mt-3 text-ink-2">{description}</p>
-            <p className="mb-5 text-sm font-medium text-ink-3">{techniques}</p>
+            <ul className="mb-5 flex flex-wrap gap-1.5" aria-label="Techniques">
+              {techniques.split(" · ").map((technique) => <li className="tech-chip" key={technique}>{technique}</li>)}
+            </ul>
             <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 border-t border-rule pt-3 text-sm">
               <Link className="link py-1" href={project.href}>{project.label}</Link>
               <a className="link py-1" href={demo.href}>{demo.label} <span aria-hidden>↗</span></a>

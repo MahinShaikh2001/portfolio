@@ -36,7 +36,7 @@ export function Work() {
                   <span className="work-kicker">{project.company}</span>
                   <span className="work-row-title">{project.name}</span>
                   <span className="work-row-detail">{projectOutcomes[project.slug]}</span>
-                  <span className="work-row-arrow" aria-hidden>↗</span>
+                  <span className="work-row-arrow card-arrow" aria-hidden>↗</span>
                 </Link>
               </li>
             ))}

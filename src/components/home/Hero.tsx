@@ -3,7 +3,7 @@ import { HeroArtwork } from "./HeroArtwork";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="hero">
+    <section aria-labelledby="hero-title" className="hero" data-theme="dark">
       <div className="shell hero-content">
         <div className="hero-copy">
           <p className="hero-role">{profile.title}</p>

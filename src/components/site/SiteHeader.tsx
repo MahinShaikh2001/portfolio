@@ -7,9 +7,12 @@ import { primaryNav } from "./nav";
 import { openOverlay, type Overlay } from "@/lib/overlays";
 import { cx } from "@/components/ui/controls";
 import { AskButton } from "@/components/home/AskButton";
+import { setTheme, useTheme } from "@/lib/prefs";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const theme = useTheme();
+  const nextTheme = theme === "light" ? "dark" : "light";
   // The menu remembers the path it was opened on, so navigating closes it without an effect.
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const menuOpen = menuPath === pathname;
@@ -35,14 +38,14 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-rule bg-bg text-ink">
+    <header className="site-nav fixed inset-x-0 top-0 z-50 border-b border-rule text-ink">
       <div className="shell flex h-16 items-center justify-between gap-6">
         <Link href="/" className="group flex items-center gap-2.5 text-[1.05rem] font-medium tracking-tight">
           <span className="font-semibold">Mahin<span className="text-signal">.</span></span>
           <span className="sr-only">, home</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:block">
+        <nav aria-label="Primary" className="hidden min-[1150px]:block">
           <ul className="flex items-center gap-1">
             {primaryNav.map((n) => (
               <li key={n.href}>
@@ -72,10 +75,13 @@ export function SiteHeader() {
             Search
             <kbd className="font-mono text-[0.75rem] text-ink-3">Ctrl K</kbd>
           </button>
-          <AskButton className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-ink px-3 text-sm font-medium text-bg transition-opacity hover:opacity-85 sm:px-4" />
+          <button type="button" className="nav-theme-button hidden sm:inline-grid" aria-label={`Switch to ${nextTheme} theme`} onClick={() => setTheme(nextTheme)}>
+            <span aria-hidden>{theme === "light" ? "☾" : "☀"}</span>
+          </button>
+          <AskButton className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-signal px-3 text-sm font-semibold text-signal-ink transition-opacity hover:opacity-85 sm:px-4" />
           <button
             type="button"
-            className="inline-flex min-h-10 items-center rounded-full border border-rule px-4 text-sm lg:hidden"
+            className="inline-flex min-h-10 items-center rounded-full border border-rule px-4 text-sm min-[1150px]:hidden"
             onClick={() => setMenuOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
@@ -109,6 +115,9 @@ export function SiteHeader() {
             </button>
             <button type="button" className="min-h-11 rounded-full border border-rule px-5" onClick={() => openMenuAction("terminal")}>
               Terminal
+            </button>
+            <button type="button" className="min-h-11 rounded-full border border-rule px-5" onClick={() => setTheme(nextTheme)}>
+              {nextTheme === "dark" ? "Dark theme" : "Light theme"}
             </button>
           </div>
           <ul className="flex flex-col">
