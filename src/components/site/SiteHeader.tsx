@@ -10,19 +10,11 @@ import { AskButton } from "@/components/home/AskButton";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   // The menu remembers the path it was opened on, so navigating closes it without an effect.
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const menuOpen = menuPath === pathname;
   const setMenuOpen = (open: boolean) => setMenuPath(open ? pathname : null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     const d = dialogRef.current;
@@ -42,17 +34,8 @@ export function SiteHeader() {
     openOverlay(action);
   }
 
-  // The opening artwork uses a dark backdrop in both themes.
-  const overHero = pathname === "/" && !scrolled;
-
   return (
-    <header
-      data-theme={overHero ? "dark" : undefined}
-      className={cx(
-        "fixed inset-x-0 top-0 z-50 text-ink transition-[background-color,border-color] duration-500",
-        !overHero ? "border-b border-rule bg-bg" : "hero-nav border-b border-transparent",
-      )}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-rule bg-bg text-ink">
       <div className="shell flex h-16 items-center justify-between gap-6">
         <Link href="/" className="group flex items-center gap-2.5 text-[1.05rem] font-medium tracking-tight">
           <span className="font-semibold">Mahin<span className="text-signal">.</span></span>

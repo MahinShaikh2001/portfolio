@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
 const principles = [
   ["The model proposes; the system decides.", "LLMs are excellent interpreters and planners. Execution belongs to code that validates, authorises and can be tested."],
   ["Reliability is a feature.", "Deduplication, idempotency, retries, fallbacks and tests are what turn a demo into something a business can run on."],
-  ["Measure honestly.", "A wall detector at ≈0.78 mAP@50 is reported as exactly that, with what precision and recall say about where it fails."],
+  ["Show where the system struggles.", "For floor plans, I explain which walls the model tends to miss and make the highlights easy to review on the original drawing."],
   ["Ship the boring parts well.", "Queues, progress tracking, auth and API contracts decide whether an AI feature survives contact with real users."],
 ];
 

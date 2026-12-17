@@ -11,7 +11,7 @@ graph, eighteen browser-based AI/ML lab experiments, an architecture explorer, a
 | --- | --- |
 | Framework | Next.js 16.5 (App Router, Turbopack, Cache Components, Partial Prefetching), React 19.3 |
 | Language | TypeScript 5 (strict) |
-| Styling | Tailwind CSS 4.3, warm dark and paper-colored theme tokens, locally bundled Mona Sans and JetBrains Mono |
+| Styling | Tailwind CSS 4.3, ink-and-cobalt light and dark themes, locally bundled Manrope and JetBrains Mono |
 | Motion | Live Canvas signal mesh, request checkpoint animation, scroll-driven reading progress and reduced-motion support |
 | Runtime demo | Client-side trace of intent parsing, schema validation, authorization and execution against synthetic invoice data |
 | Data viz | d3-force (laid out on the server), hand-written SVG |
@@ -76,7 +76,7 @@ src/
                        architecture, articles/[slug], education, contact, resume, privacy),
                        sitemap.ts, robots.ts, manifest.ts, OG/Twitter images
   components/
-    home/              opening artwork, selected work, request trace, skill wall, career timeline
+    home/              opening artwork, selected work, and an interactive request trace
     visuals/           project demos and ML plots
     lab/               ExperimentHost + 18 experiments (code-split, client-only)
     site/              header, footer, command palette, terminal, Ask Mahin, modal, JSON-LD

@@ -5,6 +5,7 @@ const routes = ["/", "/projects", "/projects/home-service-agents", "/lab", "/lab
 
 for (const r of routes) {
   test(`axe: ${r}`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("mahin-theme", "dark"));
     await page.goto(r);
     await page.waitForTimeout(2500);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();

@@ -6,7 +6,6 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/lib/prefs";
 
 const spring = { stiffness: 94, damping: 22, mass: 0.65 };
-const glints = [[44, 72], [53, 35], [62, 58], [71, 73], [76, 24], [85, 49], [92, 29], [94, 67]];
 
 export function HeroArtwork() {
   const artwork = useRef<HTMLDivElement>(null);
@@ -27,8 +26,8 @@ export function HeroArtwork() {
     const follow = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       const box = hero.getBoundingClientRect();
-      x.set(((event.clientX - box.left) / box.width - 0.5) * 58);
-      y.set(((event.clientY - box.top) / box.height - 0.5) * 32);
+      x.set(((event.clientX - box.left) / box.width - 0.5) * 22);
+      y.set(((event.clientY - box.top) / box.height - 0.5) * 16);
     };
 
     function settle() {
@@ -47,16 +46,13 @@ export function HeroArtwork() {
   return (
     <div ref={artwork} className="hero-art" aria-hidden="true">
       <motion.div className="hero-artwork-layer" style={{ x, y }}>
-        <Image src="/images/kinetic-aluminum.webp" alt="" fill preload sizes="100vw" />
+        <Image src="/images/blue-studio-hero.webp" alt="" fill preload sizes="(min-width: 860px) 49vw, 92vw" />
       </motion.div>
       <motion.div className="hero-artwork-light" style={{ x: lightX, y: lightY }}>
         <div />
       </motion.div>
       <div className="hero-atmosphere">
         <div className="hero-light-sweep" />
-        {glints.map(([left, top], index) => (
-          <i key={left} style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${index * 0.11}s` }} />
-        ))}
       </div>
     </div>
   );

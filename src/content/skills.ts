@@ -115,7 +115,7 @@ export const portfolioStack = [
   "Tailwind CSS",
   "Canvas 2D and CSS scroll-driven animation",
   "Browser-based agent runtime simulation",
-  "Space Grotesk, Mona Sans and JetBrains Mono",
+  "Manrope and JetBrains Mono",
   "d3-force",
   "MDX",
   "Vitest",

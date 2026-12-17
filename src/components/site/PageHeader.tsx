@@ -8,7 +8,7 @@ export function PageHeader({
   lede,
   crumbs,
   children,
-  ground = "midnight",
+  ground,
 }: {
   title: ReactNode;
   lede?: ReactNode;
@@ -17,7 +17,7 @@ export function PageHeader({
   ground?: "midnight" | "blueprint" | "obsidian" | "ice" | "cyan";
 }) {
   return (
-    <header data-theme={ground === "ice" || ground === "cyan" ? "light" : "dark"} data-ground={ground} className="pb-12 pt-24 md:pb-16 md:pt-32">
+    <header data-theme={ground ? (ground === "ice" || ground === "cyan" ? "light" : "dark") : undefined} data-ground={ground} className={`border-b border-rule pb-10 pt-24 md:pb-14 md:pt-28 ${ground ? "" : "bg-bg-2"}`}>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <div className="shell">
         <nav aria-label="Breadcrumb" className="mb-6 text-[0.95rem] text-ink-3">

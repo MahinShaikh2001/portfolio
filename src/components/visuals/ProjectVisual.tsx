@@ -5,7 +5,7 @@ import { ReportVisual } from "./ReportVisual";
 import { TelematicsVisual } from "./TelematicsVisual";
 import { TrackingVisual } from "./TrackingVisual";
 
-/** The same picture a project has on the home page opens its case study. */
+/** Interactive previews for the flagship case studies. */
 export function ProjectVisual({ slug }: { slug: string }) {
   if (slug === "home-service-agents") return <AgentVisual />;
   if (slug === "learning-document-pipeline") return <DocsVisual />;

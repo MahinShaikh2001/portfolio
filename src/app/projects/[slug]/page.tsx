@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { allProjects, flagships, getProject, projectDemoHref, type Contribution } from "@/content/projects";
+import { allProjects, flagships, getProject, projectDemoHref, projectOutcomes, type Contribution } from "@/content/projects";
 import { getExperiment } from "@/content/lab";
 import { engineeringNotes } from "@/content/engineering";
 import { caseDetails } from "@/content/case-details";
@@ -12,7 +12,6 @@ import { skills } from "@/content/skills";
 import { PageHeader } from "@/components/site/PageHeader";
 import { ExperimentHost } from "@/components/lab/ExperimentHost";
 import { ArchitectureDiagram } from "@/components/arch/ArchitectureDiagram";
-import { MetricReadout } from "@/components/projects/MetricReadout";
 import { EngineeringFlow } from "@/components/projects/EngineeringFlow";
 import { ProjectVisual } from "@/components/visuals/ProjectVisual";
 import { projectGround } from "@/components/visuals/grounds";
@@ -138,8 +137,7 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
     <article>
       <PageHeader
         title={p.name}
-        lede={p.tagline}
-        ground={projectGround[p.slug]}
+        lede={projectOutcomes[p.slug] ?? p.tagline}
         crumbs={[
           { name: "Projects", path: "/projects" },
           { name: p.name, path: `/projects/${p.slug}` },
@@ -165,15 +163,11 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
         </div>
         <nav aria-label="In this case study" className="mt-6 border-t border-rule pt-3">
           <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-2">
-            <li><a className="link inline-block py-2" href="#contrib">My contribution</a></li>
-            <li><a className="link inline-block py-2" href="#impl">Features and functions</a></li>
-            <li><a className="link inline-block py-2" href="#arch">Architecture</a></li>
+            <li><a className="link inline-block py-2" href="#problem">What it does</a></li>
             <li><a className="link inline-block py-2" href="#preview">Interactive preview</a></li>
             {details && <li><a className="link inline-block py-2" href="#example">Worked example</a></li>}
             {engineering && <li><a className="link inline-block py-2" href="#engineering">Engineering walkthrough</a></li>}
-            <li><a className="link inline-block py-2" href="#decisions">Trade-offs</a></li>
-            <li><a className="link inline-block py-2" href="#results">Results</a></li>
-            {p.labLinks.length > 0 && <li><a className="link inline-block py-2" href="#lab">Lab experiments</a></li>}
+            {p.labLinks.length > 0 && <li><a className="link inline-block py-2" href="#lab">More demos</a></li>}
           </ul>
         </nav>
       </PageHeader>
@@ -187,8 +181,6 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
         </div>
       )}
       <div className="shell">
-        {p.metrics.length > 0 && <MetricReadout metrics={p.metrics} />}
-
         <Section id="problem" title="What it does">
           <p className="max-w-[62ch] text-[length:var(--step-1)] leading-snug">{p.problem}</p>
         </Section>

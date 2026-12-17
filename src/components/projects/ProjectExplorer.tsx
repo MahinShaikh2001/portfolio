@@ -3,12 +3,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { allProjects, projectDemoHref, projectDomains, projectTech } from "@/content/projects";
+import { allProjects, projectDemoHref, projectDomains, projectOutcomes, projectTech } from "@/content/projects";
 import { caseDetails } from "@/content/case-details";
 import { pillars, type PillarId } from "@/content/profile";
 import { ClusterPlot, CoveragePlot, FuelPlot, MatchPlot } from "@/components/visuals/MlPlots";
 import { AnimatedPlot } from "@/components/visuals/AnimatedPlot";
-import { projectGround } from "@/components/visuals/grounds";
 import { cx } from "@/components/ui/controls";
 
 const plots: Partial<Record<string, () => React.JSX.Element>> = { "engine-health": ClusterPlot, "fuel-anomaly": FuelPlot, "indoor-positioning": CoveragePlot, "driver-id": MatchPlot };
@@ -89,12 +88,11 @@ export function ProjectExplorer() {
         )}
         {list.map((p) => {
           const Plot = plots[p.slug];
+          const illustration = caseDetails[p.slug];
           return (
           <li key={p.slug} id={p.slug} className="scroll-mt-24">
             <article
-              data-theme={p.kind !== "flagship" ? undefined : projectGround[p.slug] === "ice" ? "light" : "dark"}
-              data-ground={p.kind === "flagship" ? (projectGround[p.slug] === "obsidian" ? "graphite" : projectGround[p.slug]) : undefined}
-              className={cx("grid gap-8 rounded-2xl md:gap-14", p.kind === "flagship" ? "p-6 md:grid-cols-[1.25fr_0.75fr] md:p-12" : "border-t border-rule py-10", p.kind === "contribution" && !!Plot && "md:grid-cols-[15rem_1fr]")}
+              className={cx("grid gap-7 rounded-2xl md:gap-10", p.kind === "flagship" ? "border border-rule bg-bg-2 p-6 md:p-9" : "border-t border-rule py-8", illustration && "md:grid-cols-[1.25fr_0.75fr]", p.kind === "contribution" && !!Plot && "md:grid-cols-[15rem_1fr]")}
             >
               {p.kind === "contribution" && Plot && <div className="max-w-[22rem]"><AnimatedPlot label={p.name}><Plot /></AnimatedPlot></div>}
               <div>
@@ -104,14 +102,7 @@ export function ProjectExplorer() {
                 <h2 className={cx("mt-2", p.kind === "flagship" ? "h2" : "h3")}>
                   <Link href={`/projects/${p.slug}`} className="hover:text-signal">{p.name}</Link>
                 </h2>
-                <p className="lede mt-3">{p.tagline}</p>
-                {p.kind === "contribution" && <p className="mt-4 max-w-[62ch] text-ink-2">{p.summary}</p>}
-                {p.kind === "contribution" && p.technicalNotes && (
-                  <ul className="mt-3 max-w-[68ch] list-disc space-y-1 pl-5 text-sm text-ink-2">
-                    {p.technicalNotes.map((note) => <li key={note}>{note}</li>)}
-                  </ul>
-                )}
-                <p className="mt-4 text-sm text-ink-2">{p.tech.join(", ")}</p>
+                <p className="lede mt-3">{projectOutcomes[p.slug] ?? p.tagline}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Link href={`/projects/${p.slug}`} className="btn btn-solid">
                     {p.kind === "flagship" ? "Read the case study" : "Project details"}<span className="sr-only">: {p.name}</span>
@@ -128,12 +119,11 @@ export function ProjectExplorer() {
                   ))}
                 </div>
               </div>
-              {p.kind === "flagship" && (
+              {illustration && (
                 <div className="min-w-0 self-center">
-                  {caseDetails[p.slug] && (
                     <a className="case-illustration mb-4 block" href={`/projects/${p.slug}#example`} aria-label={`View worked example: ${p.name}`}>
                       <Image
-                        src={caseDetails[p.slug]!.illustration}
+                        src={illustration.illustration}
                         alt=""
                         width={1200}
                         height={800}
@@ -141,15 +131,6 @@ export function ProjectExplorer() {
                         className="h-auto w-full"
                       />
                     </a>
-                  )}
-                  <dl>
-                    {p.metrics.map((m) => (
-                      <div key={m.label} className="flex flex-col-reverse border-t border-rule-strong py-4">
-                        <dt className="text-ink-2">{m.label}</dt>
-                        <dd className="text-[clamp(2.4rem,4.6vw,4.6rem)] font-semibold leading-none tracking-tighter [font-stretch:110%]">{m.value.replace("≈", "≈\u2009")}</dd>
-                      </div>
-                    ))}
-                  </dl>
                 </div>
               )}
             </article>

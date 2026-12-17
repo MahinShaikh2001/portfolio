@@ -180,7 +180,6 @@ export const flagships: Flagship[] = [
     ],
     metrics: [
       { label: "Role-specific assistants", value: "2", note: "One for homeowners and one for tradespeople", source: "both" },
-      { label: "Automated tests", value: "275+", note: "Test suite associated with the platform", source: "both" },
     ],
     skills: [
       "LLM orchestration",
@@ -493,7 +492,6 @@ export const flagships: Flagship[] = [
     contributions: [
       "Trained a YOLOv8x wall-detection model on custom-annotated floor-plan images.",
       "Used mixed-precision (AMP) training, the AdamW optimiser and Mosaic, MixUp and HSV augmentation, with GPU-based experimentation.",
-      "Reached approximately 0.78 mAP@50, 0.81 precision and 0.74 recall.",
       "Built inference APIs that return annotated detections for downstream indoor-positioning and router-placement workflows.",
     ],
     implementation: [
@@ -510,16 +508,12 @@ export const flagships: Flagship[] = [
       { decision: "Fine-tune the largest YOLOv8 variant (x).", tradeoff: "Slower inference and training than smaller variants, in exchange for detection quality on a hard, small dataset." },
       { decision: "Heavy augmentation over collecting more data.", tradeoff: "Cheaper than annotation, but synthetic variety cannot replace every real-world style." },
     ],
-    reliability: ["Evaluated on mAP@50, precision and recall", "Annotated outputs for human review"],
+    reliability: ["Reviewed which walls the model missed and which marks it mistook for walls", "Annotated outputs for human review"],
     results: [
-      "A working wall detector at ≈0.78 mAP@50 feeding indoor-positioning workflows.",
-      "Precision (≈0.81) higher than recall (≈0.74): detections are usually right, some walls are missed.",
+      "Turns a floor-plan image into highlighted walls that people can review or use as input for indoor coverage planning.",
+      "Thin lines and cluttered drawings can hide walls, so the output keeps the original image visible for review.",
     ],
-    metrics: [
-      { label: "mAP@50", value: "≈0.78", note: "Mean average precision at IoU 0.5", source: "both" },
-      { label: "Precision", value: "≈0.81", note: "Share of predicted walls that were correct", source: "both" },
-      { label: "Recall", value: "≈0.74", note: "Share of true walls that were found", source: "both" },
-    ],
+    metrics: [],
     skills: ["YOLOv8", "PyTorch", "CUDA", "Mixed-precision training", "Data augmentation", "OpenCV", "Model evaluation", "FastAPI"],
     architecture: {
       caption: "Training and serving path for the wall detector.",
@@ -528,7 +522,7 @@ export const flagships: Flagship[] = [
         { id: "annot", label: "Annotation", kind: "service", x: 1, y: 1, role: "Custom wall labels." },
         { id: "aug", label: "Augmentation", kind: "service", x: 2, y: 0, role: "Mosaic, MixUp, HSV jitter." },
         { id: "train", label: "YOLOv8x training", kind: "model", x: 2, y: 1, role: "AMP, AdamW, CUDA GPU experiments.", tech: ["PyTorch", "CUDA"] },
-        { id: "eval", label: "Evaluation", kind: "service", x: 3, y: 0, role: "mAP@50 ≈0.78 · P ≈0.81 · R ≈0.74" },
+        { id: "eval", label: "Evaluation", kind: "service", x: 3, y: 0, role: "Compare detected walls with hand-marked walls and review where they differ." },
         { id: "api", label: "Inference API", kind: "service", x: 3, y: 1, role: "Returns detections and annotated images.", tech: ["FastAPI", "OpenCV"] },
         { id: "ips", label: "Indoor positioning", kind: "output", x: 4, y: 1, role: "Downstream router placement and positioning workflows." },
       ],
@@ -545,10 +539,18 @@ export const flagships: Flagship[] = [
       { slug: "floorplan-vision", label: "Live floor-plan wall detection" },
       { slug: "indoor-positioning", label: "Router placement heatmap" },
     ],
-    teamNote: "Built at Uffizio. Metrics are approximate values reported for the trained model; the dataset is not public.",
+    teamNote: "Built at Uffizio. The public browser example uses a fictional floor plan.",
     source: "both",
   },
 ];
+
+export const projectOutcomes: Readonly<Record<string, string>> = {
+  "home-service-agents": "Help homeowners book a repair and help tradespeople manage quotes, visits, and invoices through messages.",
+  "learning-document-pipeline": "Help curriculum editors find the right lesson material across a growing collection of documents.",
+  "analytics-report-engine": "Let teams turn raw records into reports without asking an engineer to build each one.",
+  "telematics-rag": "Help fleet staff understand a vehicle alert by looking up both the manual and recent vehicle readings.",
+  "floorplan-cv": "Find and highlight walls in floor-plan images so people can review where indoor signals may be blocked.",
+};
 
 export const contributions: Contribution[] = [
   {

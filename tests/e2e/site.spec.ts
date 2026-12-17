@@ -12,7 +12,7 @@ function trackErrors(page: Page) {
 test("home renders hero, project sections and career without errors", async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Mohamad Mahin Shaikh" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Mohamad\s+Mahin Shaikh/ })).toBeVisible();
   await page.getByRole("link", { name: "Explore skills", exact: true }).click();
   await expect(page).toHaveURL(/#skill-showcase$/);
   const showcase = page.getByRole("region", { name: "Skills in practice" });
@@ -56,9 +56,8 @@ test("hero artwork tracks the pointer and respects reduced motion", async ({ pag
 });
 
 test("project previews replay and let readers skip to the result", async ({ page }) => {
-  await page.goto("/");
-  const work = page.getByRole("region", { name: "Selected work" });
-  const agent = work.locator("figure").filter({ hasText: "Repair request replay" });
+  await page.goto("/projects/home-service-agents#preview");
+  const agent = page.locator("figure").filter({ hasText: "Repair request replay" });
   await agent.scrollIntoViewIfNeeded();
   await expect(agent).toHaveAttribute("data-playing", "true");
   await expect(agent).toHaveAttribute("data-playing", "false", { timeout: 6000 });
@@ -67,7 +66,8 @@ test("project previews replay and let readers skip to the result", async ({ page
   await agent.getByRole("button", { name: "Show result: Repair request replay" }).click();
   await expect(agent.getByText("Never reached the database")).toBeVisible();
 
-  const tracking = work.locator("figure").filter({ hasText: "Vehicle route and telemetry" });
+  await page.goto("/projects/telematics-rag#preview");
+  const tracking = page.locator("figure").filter({ hasText: "Vehicle route and telemetry" });
   await tracking.scrollIntoViewIfNeeded();
   await expect(tracking).toHaveAttribute("data-playing", "true");
   await expect(tracking).toHaveAttribute("data-playing", "false", { timeout: 6000 });
@@ -128,6 +128,8 @@ test("homepage trace runs and reflects runtime decisions with reduced motion", a
   await page.goto("/");
   await page.getByRole("link", { name: "Try a live demo" }).click();
   await expect(page).toHaveURL(/#demo$/);
+  const permissions = page.getByText("See how an assistant checks permissions", { exact: true });
+  await permissions.click();
   const trace = page.getByRole("region", { name: "Agent request trace" });
   const canvas = trace.locator("canvas");
   const sample = () => canvas.evaluate((element: HTMLCanvasElement) =>
@@ -139,6 +141,7 @@ test("homepage trace runs and reflects runtime decisions with reduced motion", a
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
+  if (!(await trace.isVisible())) await permissions.click();
   await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
   await expect.poll(sample).toBeGreaterThan(0);
   await expect.poll(async () => {
@@ -242,10 +245,10 @@ test("Ask Mahin answers with evidence and declines private questions", async ({ 
 
 test("theme and motion preferences persist", async ({ page }) => {
   await page.goto("/contact");
-  await page.getByRole("button", { name: "Light", exact: true }).click();
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
   await page.getByRole("button", { name: "Reduced", exact: true }).click();
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
 });
 

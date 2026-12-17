@@ -31,7 +31,7 @@ export const roles: Role[] = [
     highlights: [
       "Built a WhatsApp-first assistant platform with two role-specific agents sharing one webhook runtime, routed by phone-number ID.",
       "Combined LLM intent recognition and action planning with deterministic state machines, state-scoped tool allowlists and schema validation.",
-      "Implemented persistent conversation state, token-aware context trimming, idempotent actions, inbound/outbound deduplication and voice-note workflows; the platform is supported by 275+ automated tests.",
+      "Kept repair conversations on track across messages, prevented duplicate actions, and added voice-note support.",
       "Developed a multi-format ingestion API with multi-provider LLM integration (OpenAI, Anthropic Claude, Google Gemini), hybrid retrieval and Celery/Redis job orchestration.",
     ],
     projects: ["home-service-agents", "learning-document-pipeline"],
@@ -51,7 +51,7 @@ export const roles: Role[] = [
     highlights: [
       "Designed a JSON-based report DSL and a formula engine of about 60 numeric, statistical, geospatial, time-window and anomaly-detection operations, with structured LLM executive insights.",
       "Built a retrieval-augmented vehicle support assistant combining documentation retrieval with live telemetry from Apache Cassandra.",
-      "Trained a custom YOLOv8x wall-detection model for floor plans (≈0.78 mAP@50, ≈0.81 precision, ≈0.74 recall) and exposed it through inference APIs.",
+      "Trained a wall-detection model and built an API that highlights the walls it finds on a floor plan.",
       "Contributed to engine health monitoring (KMeans), facial-recognition driver identification, indoor positioning support and fuel anomaly detection.",
       "Built additional Python prototypes and utilities for GPS stop detection, protocol document matching, billing reconciliation, reports and repository operations.",
     ],
