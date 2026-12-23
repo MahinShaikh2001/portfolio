@@ -43,7 +43,7 @@ export function PageHeader({
             ))}
           </ol>
         </nav>
-        <div className={lede ? "grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20" : undefined}>
+        <div className={lede ? "page-heading grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20" : "page-heading"}>
           <h1 className="display max-w-[16ch] !text-[length:var(--step-4)]">{title}</h1>
           {lede && <div className="lede">{lede}</div>}
         </div>

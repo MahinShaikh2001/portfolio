@@ -2,15 +2,24 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { ProjectScene, sceneNames } from "@/components/visuals/ProjectScene";
 import { useMemo, useState } from "react";
-import { allProjects, projectDemoHref, projectDomains, projectOutcomes, projectTech } from "@/content/projects";
-import { caseDetails } from "@/content/case-details";
+import { allProjects, projectDomains, projectOutcomes, projectTech } from "@/content/projects";
+import { projectCover, showcase } from "@/content/showcase";
 import { pillars, type PillarId } from "@/content/profile";
-import { ClusterPlot, CoveragePlot, FuelPlot, MatchPlot } from "@/components/visuals/MlPlots";
-import { AnimatedPlot } from "@/components/visuals/AnimatedPlot";
 import { cx } from "@/components/ui/controls";
 
-const plots: Partial<Record<string, () => React.JSX.Element>> = { "engine-health": ClusterPlot, "fuel-anomaly": FuelPlot, "indoor-positioning": CoveragePlot, "driver-id": MatchPlot };
+const archiveFlows: Record<string, readonly string[]> = {
+  "documentation-indexing": ["Fetch pages", "Extract text", "Embed corpus"],
+  "device-inventory-export": ["Read telemetry", "Deduplicate", "Export CSV"],
+  "report-insight-publishing": ["Run report", "Format insights", "Publish HTML"],
+  "protocol-document-matching": ["Extract PDF", "Rank chunks", "Rank documents"],
+  "fleet-billing-exports": ["Read inventory", "Join records", "Export rows"],
+  "repository-migration": ["Map namespaces", "Mirror repos", "Review results"],
+  "issue-worklog-reporting": ["Fetch issues", "Group worklogs", "Export reports"],
+  "developer-activity-exports": ["Fetch summaries", "Group dates", "Export CSV"],
+  "repository-structure-inventory": ["Walk tree", "Sort paths", "Export snapshot"],
+};
 
 /** Filterable project index. Filters combine with AND; every project remains a crawlable link. */
 export function ProjectExplorer() {
@@ -26,7 +35,7 @@ export function ProjectExplorer() {
           (pillar === "all" || p.pillars.includes(pillar)) &&
           (domain === "all" || p.domains.includes(domain)) &&
           (tech === "all" || p.tech.includes(tech)) &&
-          terms.every((term) => [p.name, p.tagline, p.company, ...p.tech, ...p.domains, ...(p.kind === "contribution" ? [p.summary] : p.skills)].join(" ").toLowerCase().includes(term)),
+          terms.every((term) => [p.name, p.tagline, p.company, ...p.tech, ...p.domains, ...(showcase[p.slug]?.keywords ?? []), ...(showcase[p.slug]?.features ?? []), ...(p.kind === "contribution" ? [p.summary] : p.skills)].join(" ").toLowerCase().includes(term)),
       );
     }, [pillar, domain, tech, query]);
 
@@ -77,66 +86,47 @@ export function ProjectExplorer() {
         </div>
       </div>
 
-      <ul className="space-y-4 pb-20">
+      <ul className="project-gallery pb-16">
         {list.length === 0 && (
-          <li className="py-16 text-ink-2">
+          <li className="col-span-full py-16 text-ink-2">
             No projects match your search and filters.{" "}
             <button type="button" className="underline decoration-signal underline-offset-4" onClick={() => { setPillar("all"); setDomain("all"); setTech("all"); setQuery(""); }}>
               Clear filters
             </button>
           </li>
         )}
-        {list.map((p) => {
-          const Plot = plots[p.slug];
-          const illustration = caseDetails[p.slug];
-          return (
+        {list.map((p) => (
           <li key={p.slug} id={p.slug} className="scroll-mt-24">
-            <article
-              className={cx("grid gap-7 rounded-2xl md:gap-10", p.kind === "flagship" ? "border border-rule bg-bg-2 p-6 md:p-9" : "border-t border-rule py-8", illustration && "md:grid-cols-[1.25fr_0.75fr]", p.kind === "contribution" && !!Plot && "md:grid-cols-[15rem_1fr]")}
-            >
-              {p.kind === "contribution" && Plot && <div className="max-w-[22rem]"><AnimatedPlot label={p.name}><Plot /></AnimatedPlot></div>}
-              <div>
-                <p className="text-ink-3">
+            <article className="project-gallery-card">
+              <Link className={cx("project-gallery-image", sceneNames[p.slug] && "project-gallery-scene")} href={`/projects/${p.slug}`}>
+                <span className="sr-only">View {p.name} case study</span>
+                {sceneNames[p.slug]
+                  ? <ProjectScene slug={p.slug} />
+                  : <Image src={projectCover(p.slug)} alt="" fill sizes="(min-width: 1200px) 32vw, (min-width: 670px) 47vw, 92vw" />}
+                <span className="card-arrow" aria-hidden>↗</span>
+              </Link>
+              {archiveFlows[p.slug] && <div className="project-catalog-flow" aria-label="Project workflow">
+                {archiveFlows[p.slug].map(step => <span key={step}>{step}</span>)}
+              </div>}
+              <div className="project-gallery-copy">
+                <p className="text-sm text-ink-3">
                   {p.company} · {p.kind === "flagship" ? "Flagship case study" : p.classification ?? "Applied ML contribution"}
                 </p>
-                <h2 className={cx("mt-2", p.kind === "flagship" ? "h2" : "h3")}>
+                <h2 className="project-gallery-title">
                   <Link href={`/projects/${p.slug}`} className="hover:text-signal">{p.name}</Link>
                 </h2>
-                <p className="lede mt-3">{projectOutcomes[p.slug] ?? p.tagline}</p>
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <p className="text-ink-2">{projectOutcomes[p.slug] ?? p.tagline}</p>
+                <ul className="project-keywords">{(showcase[p.slug]?.keywords ?? p.tech).slice(0, 4).map((technology) => <li key={technology}>{technology}</li>)}</ul>
+                <div className="project-gallery-actions">
                   <Link href={`/projects/${p.slug}`} className="btn btn-solid">
                     {p.kind === "flagship" ? "Read the case study" : "Project details"}<span className="sr-only">: {p.name}</span>
                   </Link>
-                  {p.kind === "flagship" && (
-                      <a href={`/projects/${p.slug}#preview`} className="link">
-                        Interactive preview<span className="sr-only">: {p.name}</span>
-                      </a>
-                  )}
-                  {p.labLinks.map((l) => (
-                    <a key={projectDemoHref(l)} href={projectDemoHref(l)} className="link">
-                      {l.label}
-                    </a>
-                  ))}
+                  <a href={`/projects/${p.slug}#preview`} className="project-demo-link">View sample demonstration <span aria-hidden>↗</span><span className="sr-only">: {p.name}</span></a>
                 </div>
               </div>
-              {illustration && (
-                <div className="min-w-0 self-center">
-                    <a className="case-illustration mb-4 block" href={`/projects/${p.slug}#example`} aria-label={`View worked example: ${p.name}`}>
-                      <Image
-                        src={illustration.illustration}
-                        alt=""
-                        width={1200}
-                        height={800}
-                        sizes="(min-width: 768px) 36vw, 100vw"
-                        className="h-auto w-full"
-                      />
-                    </a>
-                </div>
-              )}
             </article>
           </li>
-          );
-        })}
+        ))}
       </ul>
     </div>
   );

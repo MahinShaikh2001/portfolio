@@ -1,5 +1,4 @@
 type CaseDetails = {
-  illustration: string;
   alt: string;
   title: string;
   intro: string;
@@ -8,8 +7,7 @@ type CaseDetails = {
 
 export const caseDetails: Partial<Record<string, CaseDetails>> = {
   "home-service-agents": {
-    illustration: "/images/repair-dispatch-illustration.webp",
-    alt: "Cutaway model of a home connected to repair vans by illuminated dispatch routes",
+    alt: "Architectural model of a home connected to a phone and appointment cards",
     title: "From job post to invoice",
     intro: "A homeowner describes a leaking tap in chat. The system turns that conversation into a verified property job, dispatches it to eligible tradespeople, and tracks each decision through quotes, scheduling, completion and documents.",
     examples: [
@@ -52,8 +50,7 @@ export const caseDetails: Partial<Record<string, CaseDetails>> = {
     ],
   },
   "learning-document-pipeline": {
-    illustration: "/images/curriculum-illustration.webp",
-    alt: "Educational worksheets passing through translucent index layers into a grid of curriculum topics",
+    alt: "Paper documents and translucent layers passing through a scanner",
     title: "From a lesson file to a coverage review",
     intro: "This fictional maths resource illustrates the editor workflow from file or URL intake through enrichment and curriculum review. The browser exercise lets you try the same stages on sample data.",
     examples: [
@@ -75,6 +72,26 @@ export const caseDetails: Partial<Record<string, CaseDetails>> = {
         behaviour: "Structured curriculum labels make coverage easier to review. The local demo checks a small fictional taxonomy and flags strands that have too few matching cues.",
         result: "Example coverage · Number and fractions covered · Geometry needs review",
       },
+    ],
+  },
+  "telematics-rag": {
+    alt: "Vehicle model on instrumented layers with illuminated sensor connections",
+    title: "From a vehicle question to a diagnostic answer",
+    intro: "A fleet operator asks why a vehicle is reporting an unfamiliar fault. The system combines reference material and relevant vehicle records to explain the issue in context.",
+    examples: [
+      { title: "Resolve the vehicle", input: "A partly mistyped registration number accompanies the question.", behaviour: "Fuzzy matching finds the device mapping before requesting vehicle-specific telemetry.", result: "Example output · Vehicle identifier resolved" },
+      { title: "Retrieve supporting knowledge", input: "The operator asks about the reported fault code.", behaviour: "The system searches documentation embeddings and decodes the recent device fields associated with the question.", result: "Example output · Relevant documentation and decoded fields" },
+      { title: "Explain the context", input: "The operator asks a follow-up about the same fault.", behaviour: "Bounded conversational memory retains relevant context while the LLM assembles the response from retrieved knowledge and available telemetry.", result: "Example output · Contextual fault explanation" },
+    ],
+  },
+  "floorplan-cv": {
+    alt: "Synthetic floor plan showing highlighted wall segments",
+    title: "From a building drawing to wall detections",
+    intro: "A floor-plan drawing contains walls, fixtures and room boundaries. A trained detector produces structured predictions that can be visualized and consumed by a downstream system.",
+    examples: [
+      { title: "Prepare the drawing", input: "A floor-plan image is supplied to the inference service.", behaviour: "Image preprocessing prepares a consistent input for the trained YOLO model.", result: "Example output · Prepared image" },
+      { title: "Detect wall regions", input: "The model processes the image.", behaviour: "Object detection returns candidate wall bounding boxes and confidence values. OpenCV renders the detections on a copy of the drawing.", result: "Example output · Annotated floor plan" },
+      { title: "Explore spatial applications", input: "A user wants to inspect wall geometry and indoor signal behavior.", behaviour: "The browser wall scan and positioning labs let the user explore synthetic geometry and signal-loss assumptions interactively.", result: "Example output · Wall scan and positioning heatmap" },
     ],
   },
 };

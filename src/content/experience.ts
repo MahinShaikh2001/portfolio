@@ -50,7 +50,7 @@ export const roles: Role[] = [
       "Applied ML and LLM features for telematics and fleet workflows, plus reporting, data reconciliation and developer tooling.",
     highlights: [
       "Designed a JSON-based report DSL and a formula engine of about 60 numeric, statistical, geospatial, time-window and anomaly-detection operations, with structured LLM executive insights.",
-      "Built a retrieval-augmented vehicle support assistant combining documentation retrieval with live telemetry from Apache Cassandra.",
+      "Built a retrieval-augmented vehicle support assistant combining documentation retrieval with vehicle telemetry from Apache Cassandra.",
       "Trained a wall-detection model and built an API that highlights the walls it finds on a floor plan.",
       "Contributed to engine health monitoring (KMeans), facial-recognition driver identification, indoor positioning support and fuel anomaly detection.",
       "Built additional Python prototypes and utilities for GPS stop detection, protocol document matching, billing reconciliation, reports and repository operations.",

@@ -43,7 +43,7 @@ async function ExperimentPageBody({ params }: { params: Promise<{ slug: string }
         title={e.name}
         lede={e.summary}
         crumbs={[
-          { name: "Lab", path: "/lab" },
+          { name: "Demos", path: "/lab" },
           { name: e.name, path: `/lab/${e.slug}` },
         ]}
       >
@@ -55,6 +55,7 @@ async function ExperimentPageBody({ params }: { params: Promise<{ slug: string }
             </span>
           ))}
         </div>
+        <p className="mt-4 text-sm text-ink-2">Standalone portfolio demonstration using independent browser code.</p>
       </PageHeader>
       <div className="shell">
         <section id="experiment" aria-labelledby="experiment-title" className="scroll-mt-20 border-t border-rule pt-10">

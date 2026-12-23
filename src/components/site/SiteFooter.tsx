@@ -30,7 +30,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="shell flex flex-col justify-between gap-2 border-t border-rule py-6 text-sm text-ink-3 sm:flex-row">
-        <p>© 2026 {profile.name}. Built with Next.js and WebGL.</p>
+        <p>© 2026 {profile.name}. Built with Next.js and procedural animation.</p>
         <p>No tracking. No cookies.</p>
       </div>
     </footer>

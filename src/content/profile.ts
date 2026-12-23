@@ -15,14 +15,14 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3
 export const profile = {
   name: "Mohamad Mahin Shaikh",
   shortName: "Mahin",
-  title: "Applied AI Engineer",
-  subtitle: "GenAI & agentic systems · Python / FastAPI",
-  location: { city: "Ahmedabad", country: "India", countryCode: "IN" },
+  title: "AI & ML Engineer",
+  subtitle: "Machine learning · Generative AI · Python / FastAPI",
+  location: { city: "Bilimora", region: "Gujarat", country: "India", countryCode: "IN" },
   availability: "Open to remote roles",
   availabilityLong:
-    "Based in Ahmedabad, India, and open to fully remote Applied AI, GenAI and AI platform roles.",
+    "Based in Bilimora, Gujarat, India, and open to fully remote AI/ML, Generative AI and AI engineering roles.",
   experienceYears: 3,
-  experienceLabel: "About three years",
+  experienceLabel: "3+ years",
   email: "mohamadmahinshaikh@gmail.com",
   linkedin: "https://www.linkedin.com/in/mohamad-mahin-shaikh-a3b837268",
   resumePath: "/resume/Mohamad-Mahin-Shaikh-Resume.pdf",
@@ -31,12 +31,12 @@ export const profile = {
     { name: "Hindi", level: "Native" },
     { name: "Gujarati", level: "Native" },
   ],
-  headline: "I engineer intelligence, not just interfaces.",
+  headline: "Building AI systems that learn, reason and act.",
   summary:
-    "Applied AI/ML engineer with about three years of experience building production-oriented LLM applications, agentic workflows and Python backend services. I have delivered WhatsApp AI assistants, multi-provider document intelligence, RAG systems and applied computer vision, with a focus on safe tool execution, retrieval, asynchronous processing and API reliability.",
+    "AI/ML engineer with 3+ years of experience building production-oriented LLM applications, agentic workflows and Python backend services. I have delivered WhatsApp AI assistants, multi-provider document intelligence, RAG systems and applied computer vision, with a focus on safe tool execution, retrieval, asynchronous processing and API reliability.",
   summarySource: "current" as Source,
   seoDescription:
-    "Applied AI engineer in Ahmedabad, India. Explore case studies in agentic AI, retrieval-augmented generation, document intelligence, YOLO and Python/FastAPI.",
+    "AI & ML engineer in Bilimora, Gujarat, India. Explore machine learning, deep learning, computer vision, agentic AI, RAG, document intelligence and Python/FastAPI case studies.",
 } as const;
 
 export const education = [

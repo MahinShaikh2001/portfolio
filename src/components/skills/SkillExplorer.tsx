@@ -123,8 +123,8 @@ export function SkillExplorer({ graph }: { graph: SkillGraph }) {
           <p className="mt-4 text-sm text-ink-2">{portfolioStack.join(" · ")}</p>
         </section>
         <section aria-labelledby="skill-hog">
-          <h2 id="skill-hog" className="h3">Computer vision in the lab</h2>
-          <p className="mt-3 text-ink-2">Inspect HOG feature extraction with synthetic edges and a live orientation histogram.</p>
+          <h2 id="skill-hog" className="h3">Computer vision demonstration</h2>
+          <p className="mt-3 text-ink-2">Inspect HOG feature extraction with synthetic edges and an interactive orientation histogram.</p>
           <Link href="/lab/hog-features" className="link mt-3 inline-block">Open the HOG experiment <span aria-hidden>↗</span></Link>
         </section>
       </div>

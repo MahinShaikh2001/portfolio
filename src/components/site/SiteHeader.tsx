@@ -40,7 +40,7 @@ export function SiteHeader() {
   return (
     <header className="site-nav fixed inset-x-0 top-0 z-50 border-b border-rule text-ink">
       <div className="shell flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="group flex items-center gap-2.5 text-[1.05rem] font-medium tracking-tight">
+        <Link href="/" className="site-wordmark group flex items-center gap-2.5 text-[1.05rem] font-medium tracking-tight">
           <span className="font-semibold">Mahin<span className="text-signal">.</span></span>
           <span className="sr-only">, home</span>
         </Link>

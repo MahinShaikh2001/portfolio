@@ -25,11 +25,11 @@ export type SkillCategory = (typeof skillCategories)[number];
 
 export const skills: Skill[] = [
   // AI & LLM
-  { name: "LLM orchestration", category: "AI & LLM", projects: ["home-service-agents", "learning-document-pipeline"], source: "both", terms: ["large language models", "generative AI", "GenAI", "multi-LLM orchestration"] },
+  { name: "LLM orchestration", category: "AI & LLM", projects: ["home-service-agents", "learning-document-pipeline"], source: "both", terms: ["large language models", "generative AI", "GenAI", "multi-LLM orchestration", "model routing", "LLM-powered applications"] },
   { name: "Agentic workflows", category: "AI & LLM", projects: ["home-service-agents"], source: "both", terms: ["AI agents", "agentic AI", "stateful agents"] },
   { name: "Tool / function calling", category: "AI & LLM", projects: ["home-service-agents"], source: "both", terms: ["tool calling", "function calling", "tool use"] },
-  { name: "AI guardrails", category: "AI & LLM", projects: ["home-service-agents"], source: "both" },
-  { name: "Context management", category: "AI & LLM", projects: ["home-service-agents", "telematics-rag"], source: "both" },
+  { name: "AI guardrails", category: "AI & LLM", projects: ["home-service-agents"], source: "both", terms: ["safe tool execution", "action authorization", "human-in-the-loop", "schema validation"] },
+  { name: "Context management", category: "AI & LLM", projects: ["home-service-agents", "telematics-rag"], source: "both", terms: ["context engineering", "token budgeting", "conversation context"] },
   { name: "Prompt engineering", category: "AI & LLM", projects: ["learning-document-pipeline", "analytics-report-engine"], source: "both" },
   { name: "Multimodal AI", category: "AI & LLM", projects: ["home-service-agents", "learning-document-pipeline"], source: "detailed" },
   { name: "Speech-to-text / text-to-speech", category: "AI & LLM", projects: ["home-service-agents"], source: "both" },
@@ -45,7 +45,7 @@ export const skills: Skill[] = [
   // Retrieval
   { name: "RAG", category: "Retrieval & search", projects: ["learning-document-pipeline", "telematics-rag"], source: "both", terms: ["retrieval-augmented generation", "retrieval augmented generation", "grounded answers"] },
   { name: "Embeddings", category: "Retrieval & search", projects: ["learning-document-pipeline", "telematics-rag"], source: "both" },
-  { name: "Hybrid retrieval", category: "Retrieval & search", projects: ["learning-document-pipeline"], source: "both" },
+  { name: "Hybrid retrieval", category: "Retrieval & search", projects: ["learning-document-pipeline"], source: "both", terms: ["hybrid search", "semantic search", "keyword search", "retrieval pipeline"] },
   { name: "Semantic search", category: "Retrieval & search", projects: ["learning-document-pipeline"], source: "both" },
   { name: "Weaviate", category: "Retrieval & search", projects: ["learning-document-pipeline"], source: "both", terms: ["vector database", "vector search"] },
   { name: "OCR", category: "Retrieval & search", projects: ["learning-document-pipeline"], source: "detailed", terms: ["optical character recognition", "document intelligence", "document extraction"] },

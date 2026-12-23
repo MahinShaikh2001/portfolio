@@ -33,7 +33,7 @@ export function buildKnowledge(): KnowledgeDoc[] {
     id: "experience-years",
     title: "Years of experience",
     text: "how many years experience long career seniority total professional",
-    answer: `About three years: Associate AI/ML Engineer at Uffizio from December 2023 to December 2025, then AI/ML Engineer (GenAI & Agentic Systems) at Impero since December 2025.`,
+    answer: `${profile.experienceLabel} of AI/ML engineering: Associate AI/ML Engineer at Uffizio from December 2023 to December 2025, then AI/ML Engineer (GenAI & Agentic Systems) at Impero since December 2025.`,
     href: "/experience",
   });
   docs.push({
@@ -110,9 +110,9 @@ export function buildKnowledge(): KnowledgeDoc[] {
   });
   docs.push({
     id: "lab",
-    title: "Interactive AI lab",
+    title: "Interactive sample demos",
     text: "lab demo demos experiments interactive try playground simulator",
-    answer: `The lab has ${experiments.length} working experiments, including agentic action simulation, RAG search, KMeans clustering, floor-plan detection and HOG feature extraction. Each experiment identifies its computation mode.`,
+    answer: `The Demos section has ${experiments.length} educational browser examples, including agentic action simulation, RAG search, KMeans clustering, floor-plan detection and HOG feature extraction. Each uses sample data and identifies its computation mode. Professional project case studies are in Projects.`,
     href: "/lab",
   });
   const hog = getExperiment("hog-features");

@@ -64,7 +64,7 @@ export default function FloorplanVisionExperiment() {
         value={view}
         onChange={setView}
         options={[
-          { value: "scan", label: "Live wall scan" },
+          { value: "scan", label: "Browser wall scan" },
           { value: "detect", label: "Detections & metrics" },
           { value: "augment", label: "Augmentation preview" },
         ]}

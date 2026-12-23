@@ -66,7 +66,7 @@ export const engineeringNotes: Record<string, EngineeringNote> = {
   "telematics-rag": {
     title: "Ground vehicle support in two kinds of evidence",
     summary: "The assistant combines retrieved documentation with the telemetry for the vehicle in context.",
-    searchTitle: "Retrieval-Augmented Generation and Live Telemetry",
+    searchTitle: "Retrieval-Augmented Generation and Vehicle Telemetry",
     searchDescription: "A RAG assistant that combines cosine-similarity document retrieval with Cassandra vehicle telemetry and bounded per-user memory.",
     pipeline: [
       { label: "Resolve context", detail: "Recover the vehicle and error referenced in the conversation, or fuzzy-match the incoming vehicle reference to a tracked device." },

@@ -1,7 +1,7 @@
 export const primaryNav = [
   { href: "/projects", label: "Projects" },
   { href: "/skills", label: "Skills" },
-  { href: "/lab", label: "Lab" },
+  { href: "/lab", label: "Demos" },
   { href: "/architecture", label: "Architecture" },
   { href: "/articles", label: "Writing" },
   { href: "/about", label: "About" },
@@ -14,7 +14,7 @@ export const allPages = [
   { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
   { href: "/skills", label: "Skills" },
-  { href: "/lab", label: "AI lab" },
+  { href: "/lab", label: "Interactive demos" },
   { href: "/architecture", label: "Architecture explorer" },
   { href: "/articles", label: "Engineering writing" },
   { href: "/education", label: "Education" },

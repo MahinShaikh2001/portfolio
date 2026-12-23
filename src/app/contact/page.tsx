@@ -1,55 +1,45 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/site/PageHeader";
+import Link from "next/link";
 import { CopyEmail } from "@/components/site/CopyEmail";
 import { AskButton } from "@/components/home/AskButton";
+import { ContactComposer } from "@/components/site/ContactComposer";
+import { JsonLd } from "@/components/site/JsonLd";
 import { profile } from "@/content/profile";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact — hire a remote Applied AI Engineer",
-  description: "Contact Mohamad Mahin Shaikh, Applied AI Engineer in Ahmedabad, India, open to remote GenAI, agentic AI and AI platform roles. Email, LinkedIn and résumé.",
+  title: "Contact — AI & ML Engineer",
+  description: "Contact Mohamad Mahin Shaikh for AI/ML, deep learning, Generative AI and remote AI engineering roles.",
   path: "/contact",
 });
 
 export default function ContactPage() {
   return (
-    <>
-      <PageHeader title="Let's talk." lede={profile.availabilityLong} ground="cyan" crumbs={[{ name: "Contact", path: "/contact" }]}>
-        <section aria-labelledby="email-h" className="mt-14 border-t-2 border-ink pt-7">
-          <h2 id="email-h" className="mb-4 text-[1.2rem]">
-            Email is the fastest way to reach me
-          </h2>
-          <CopyEmail large />
-        </section>
-      </PageHeader>
-      <div className="shell">
-        <section className="grid gap-10 py-16 md:grid-cols-3">
-          <div>
-            <h2 className="h3">LinkedIn</h2>
-            <p className="mt-2 text-ink-2">Professional profile and messages.</p>
-            <a href={profile.linkedin} target="_blank" rel="me noopener" className="mt-4 inline-block underline decoration-signal underline-offset-4">
-              Open LinkedIn profile
-            </a>
-          </div>
-          <div>
-            <h2 className="h3">Résumé</h2>
-            <p className="mt-2 text-ink-2">The current two-page PDF.</p>
-            <a href={profile.resumePath} download className="mt-4 inline-block underline decoration-signal underline-offset-4">
-              Download résumé (PDF)
-            </a>
-          </div>
-          <div>
-            <h2 className="h3">Quick questions</h2>
-            <p className="mt-2 text-ink-2">Ask the site&apos;s local assistant about skills and projects.</p>
-            <div className="mt-4">
-              <AskButton />
-            </div>
+    <div className="contact-page shell">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])} />
+      <nav aria-label="Breadcrumb" className="contact-breadcrumb"><Link href="/">Home</Link><span aria-hidden>/</span><span aria-current="page">Contact</span></nav>
+      <header className="contact-intro">
+        <div><p className="contact-status"><span className="live-dot" />{profile.availability}</p><h1>Let&apos;s work<br /> <span>together.</span></h1></div>
+        <p>Working on AI agents, machine learning, computer vision or a complex data problem? I&apos;d love to hear about it.</p>
+      </header>
+      <div className="contact-grid">
+        <section data-theme="dark" className="contact-direct" aria-labelledby="email-h">
+          <div className="contact-wave" aria-hidden><i /><i /><i /><i /></div>
+          <div className="contact-direct-content">
+            <p className="text-sm font-semibold text-signal">Direct contact</p>
+            <h2 id="email-h" className="h2 mt-3">Email me.</h2>
+            <p className="mt-3 text-ink-2">For recruiting, project enquiries and professional collaborations.</p>
+            <div className="contact-email mt-8"><CopyEmail large /></div>
+            <div className="contact-location"><span className="contact-location-mark" aria-hidden>◎</span><div><strong>{profile.location.city}, {profile.location.region}, {profile.location.country}</strong><p className="text-sm text-ink-2">Available for remote opportunities</p></div></div>
           </div>
         </section>
-        <p className="border-t border-rule py-8 text-sm text-ink-3">
-          There is no contact form on this site, so nothing you write is stored here. A phone number is shared on request by email.
-        </p>
+        <ContactComposer />
       </div>
-    </>
+      <div className="contact-resources">
+        <article><span className="contact-resource-icon" aria-hidden>in</span><h2>LinkedIn</h2><p>Connect and explore my professional experience.</p><a href={profile.linkedin} target="_blank" rel="me noopener" className="link">Open LinkedIn profile ↗</a></article>
+        <article><span className="contact-resource-icon" aria-hidden>↓</span><h2>Résumé</h2><p>My skills, experience and engineering background.</p><a href={profile.resumePath} download className="link">Download résumé (PDF) ↗</a></article>
+        <article><span className="contact-resource-icon" aria-hidden>✳</span><h2>Ask Mahin</h2><p>Explore my portfolio through the local AI-style assistant.</p><AskButton label="Ask a question" className="link" /></article>
+      </div>
+    </div>
   );
 }

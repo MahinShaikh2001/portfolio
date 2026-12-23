@@ -83,6 +83,7 @@ function Rollup({ label, options, unit, rows }: {
   const id = useId();
   const [selected, setSelected] = useState(options[0]);
   const totals = aggregate(rows(selected));
+  const max = Math.max(1, ...totals.map(([, amount]) => amount));
   return (
     <>
       <label htmlFor={id} className="block text-sm text-ink-2">{label}</label>
@@ -90,7 +91,7 @@ function Rollup({ label, options, unit, rows }: {
         {options.map((option) => <option key={option}>{option}</option>)}
       </select>
       <dl className="mt-3" aria-live="polite">
-        {totals.map(([group, amount]) => <div key={group} className="flex justify-between gap-2 border-b border-rule py-2 text-sm"><dt>{group}</dt><dd>{amount} {unit}</dd></div>)}
+        {totals.map(([group, amount]) => <div key={group} className="grid grid-cols-[1fr_auto] items-center gap-2 border-b border-rule py-3 text-sm"><dt>{group}</dt><dd>{amount} {unit}</dd><div className="rollup-track" aria-hidden="true"><span style={{ width: `${100 * amount / max}%` }} /></div></div>)}
         <div className="flex justify-between gap-2 pt-3 font-semibold"><dt>Total</dt><dd>{totals.reduce((total, [, amount]) => total + amount, 0)} {unit}</dd></div>
       </dl>
     </>
@@ -233,21 +234,24 @@ const previews = {
   "repository-structure-inventory": <Structure />,
 } as const;
 
-export default function EngineeringWorkbench() {
+export default function EngineeringWorkbench({ projectSlug }: { projectSlug?: string }) {
   useEffect(() => {
+    if (projectSlug) return;
     const section = window.location.hash.slice(1);
     if (archiveProjects.some(({ slug }) => workbenchSectionId(slug) === section)) {
       document.getElementById(section)?.scrollIntoView();
     }
-  }, []);
+  }, [projectSlug]);
+
+  const projects = projectSlug ? archiveProjects.filter(({ slug }) => slug === projectSlug) : archiveProjects;
 
   return (
     <>
-      <nav aria-label="Workbench examples" className="flex flex-wrap gap-x-5 gap-y-2 border-b border-rule pb-5">
+      {!projectSlug && <nav aria-label="Workbench examples" className="flex flex-wrap gap-x-5 gap-y-2 border-b border-rule pb-5">
         {archiveProjects.map(({ slug, name }) => <a key={slug} className="link py-1 text-sm" href={`#${workbenchSectionId(slug)}`}>{name}</a>)}
-      </nav>
-      <div className="grid gap-4 pt-5 lg:grid-cols-2">
-        {archiveProjects.map(({ slug, name, tagline }) => (
+      </nav>}
+      <div className={projectSlug ? "grid gap-4" : "grid gap-4 pt-5 lg:grid-cols-2"}>
+        {projects.map(({ slug, name, tagline }) => (
           <section key={slug} id={workbenchSectionId(slug)} aria-labelledby={`${slug}-title`} className="min-w-0 rounded-lg border border-rule bg-bg-2 p-5">
             <h3 id={`${slug}-title`} className="text-xl font-semibold">{name}</h3>
             <p className="mb-5 mt-2 text-sm text-ink-2">{tagline}</p>

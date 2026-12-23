@@ -9,7 +9,7 @@ import { useSyncExternalStore } from "react";
 export type Theme = "dark" | "light";
 export type MotionPref = "full" | "reduced";
 
-export const PREFS_SCRIPT = `(function(){var d=document.documentElement;d.dataset.theme='light';d.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full';try{var t=localStorage.getItem('mahin-theme');if(t==='light'||t==='dark') d.dataset.theme=t;var m=localStorage.getItem('mahin-motion');if(m==='full'||m==='reduced') d.dataset.motion=m}catch(e){}})();`;
+export const PREFS_SCRIPT = `(function(){var d=document.documentElement;d.dataset.theme='dark';d.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full';try{var t=localStorage.getItem('mahin-theme');if(t==='light'||t==='dark') d.dataset.theme=t;var m=localStorage.getItem('mahin-motion');if(m==='full'||m==='reduced') d.dataset.motion=m}catch(e){}})();`;
 
 const listeners = new Set<() => void>();
 function emit() {
@@ -39,7 +39,7 @@ export function useTheme(): Theme {
   return useSyncExternalStore(
     subscribe,
     () => (document.documentElement.dataset.theme === "light" ? "light" : "dark"),
-    () => "light",
+    () => "dark",
   );
 }
 

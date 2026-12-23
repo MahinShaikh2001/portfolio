@@ -7,8 +7,8 @@ import { roles } from "@/content/experience";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Résumé — Applied AI Engineer",
-  description: "Download the current résumé of Mohamad Mahin Shaikh, Applied AI Engineer: GenAI and agentic systems, RAG, document intelligence, computer vision, Python and FastAPI.",
+  title: "Résumé — AI & ML Engineer",
+  description: "Download the current résumé of Mohamad Mahin Shaikh, AI & ML Engineer: GenAI and agentic systems, RAG, document intelligence, computer vision, Python and FastAPI.",
   path: "/resume",
 });
 

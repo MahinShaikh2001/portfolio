@@ -66,12 +66,12 @@ test("project search finds a utility and links to its demonstrated skills", asyn
   await expect(skill).toHaveAttribute("href", "/skills?q=Apache%20Cassandra");
 });
 
-test("floor-plan case study makes live wall detection discoverable and interactive", async ({ page }) => {
+test("floor-plan case study makes sample wall detection discoverable and interactive", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/projects/floorplan-cv");
-  await page.getByRole("link", { name: "Try live wall detection" }).click();
+  await page.getByRole("link", { name: "Try sample wall detection" }).click();
   await expect(page).toHaveURL(/#wall-scan$/);
-  const scan = page.getByRole("region", { name: "Live floor-plan wall detection" });
+  const scan = page.getByRole("region", { name: "Sample floor-plan wall detection" });
   await expect(scan.getByRole("img", { name: /Synthetic floor plan with [1-9]/ })).toBeVisible();
   await scan.getByRole("slider", { name: "Ink threshold" }).press("Home");
   await expect(scan.getByRole("img", { name: /with 0 detected wall segments/ })).toBeVisible();

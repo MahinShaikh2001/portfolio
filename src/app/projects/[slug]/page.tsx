@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { MotionImage } from "@/components/visuals/MotionImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allProjects, flagships, getProject, projectDemoHref, projectOutcomes, type Contribution } from "@/content/projects";
@@ -14,8 +14,10 @@ import { ExperimentHost } from "@/components/lab/ExperimentHost";
 import { ArchitectureDiagram } from "@/components/arch/ArchitectureDiagram";
 import { EngineeringFlow } from "@/components/projects/EngineeringFlow";
 import { ProjectVisual } from "@/components/visuals/ProjectVisual";
+import { WorkflowPreview } from "@/components/visuals/WorkflowPreview";
 import { projectGround } from "@/components/visuals/grounds";
 import { pageMeta } from "@/lib/seo";
+import { projectCover, showcase } from "@/content/showcase";
 
 export function generateStaticParams() {
   return allProjects.map((p) => ({ slug: p.slug }));
@@ -26,16 +28,16 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const p = getProject(slug);
   if (!p) return {};
   const note = engineeringNotes[slug];
-  return pageMeta({
+  return { ...pageMeta({
     title: `${p.name} — ${note?.searchTitle ?? p.tagline}`,
     description: note?.searchDescription ?? p.tagline,
     path: `/projects/${p.slug}`,
-  });
+  }), keywords: [...p.tech, ...p.domains, ...(showcase[slug]?.keywords ?? [])] };
 }
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="grid gap-6 border-t border-rule py-14 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+    <section aria-labelledby={id} className="case-content-section grid gap-6 border-t border-rule py-14 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
       <h2 id={id} className="h3 text-ink">
         {title}
       </h2>
@@ -69,14 +71,20 @@ function ContributionPage({ project }: { project: Contribution }) {
         { name: project.name, path: `/projects/${project.slug}` },
       ]}>
         <p className="mt-6 text-sm text-ink-2">{project.company} · {project.classification ?? "Applied ML contribution"}</p>
-        <a className="btn btn-solid mt-5" href={projectDemoHref(project.labLinks[0])}>Open live demo <span aria-hidden>↗</span></a>
+        <ul className="project-keywords">{project.tech.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+        <a className="btn btn-solid mt-5" href="#preview">Try a sample demo <span aria-hidden>↓</span></a>
         <nav aria-label="In this project" className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm">
           <a href="#summary" className="link">What it does</a>
+          <a href="#preview" className="link">Interactive preview</a>
           <a href="#workflow" className="link">How it works</a>
           <a href="#demos" className="link">Browser demos</a>
         </nav>
       </PageHeader>
       <div className="shell">
+        <section className="contribution-showcase" aria-label="Project workflow illustration">
+          <figure className="contribution-cover"><MotionImage src={projectCover(project.slug)} alt={`Conceptual illustration of ${project.name.toLowerCase()}`} width={1200} height={800} sizes="(min-width: 900px) 48vw, 92vw" /><figcaption>AI-generated project illustration</figcaption></figure>
+          <WorkflowPreview steps={workflow.steps} output={workflow.output} />
+        </section>
         <Section id="summary" title="What it does">
           <p className="max-w-[65ch] text-lg text-ink-2">{project.summary}</p>
         </Section>
@@ -105,6 +113,10 @@ function ContributionPage({ project }: { project: Contribution }) {
             </ul>
           )}
         </Section>
+        <section id="preview" aria-labelledby="preview-title" className="contribution-demo">
+          <div className="contribution-demo-heading"><div><h2 id="preview-title" className="h2">Interactive preview</h2><p className="mt-2 text-ink-2">{workflow.demo}</p><p className="mt-2 text-sm text-ink-3">Example implementation with synthetic data.</p></div><a href={projectDemoHref(project.labLinks[0])} className="btn btn-line">Open standalone example ↗</a></div>
+          <ExperimentHost slug={project.labLinks[0].slug} projectSlug={project.slug} />
+        </section>
         <Section id="demos" title="Browser demos">
           <p className="mb-5 text-ink-2">{workflow.demo}</p>
           <ul className="grid gap-3">
@@ -131,6 +143,7 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
   const next = flagships[(i + 1) % flagships.length];
   const engineering = engineeringNotes[p.slug];
   const details = caseDetails[p.slug];
+  const story = showcase[p.slug];
   const wallDetection = p.slug === "floorplan-cv";
 
   return (
@@ -143,6 +156,7 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
           { name: p.name, path: `/projects/${p.slug}` },
         ]}
       >
+        {story && <ul className="project-keywords mt-6">{story.keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}</ul>}
         <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-rule pt-5">
           <div>
             <dt className="text-ink-3">Company</dt>
@@ -158,7 +172,7 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
           </div>
         </dl>
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          {wallDetection && <a className="btn btn-solid" href="#wall-scan">Try live wall detection <span aria-hidden>↓</span></a>}
+          {wallDetection && <a className="btn btn-solid" href="#wall-scan">Try sample wall detection <span aria-hidden>↓</span></a>}
           {p.labLinks[0] && <a className={wallDetection ? "link" : "btn btn-solid"} href={projectDemoHref(p.labLinks[0])}>Run the browser demo <span aria-hidden>↗</span></a>}
         </div>
         <nav aria-label="In this case study" className="mt-6 border-t border-rule pt-3">
@@ -172,10 +186,19 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
         </nav>
       </PageHeader>
 
+      {story && <section className="shell case-result" aria-labelledby="capabilities-title">
+        <div className="case-result-grid">
+          <div><p className="work-kicker">{story.label}</p><h2 id="capabilities-title" className="h2 mt-3">{story.headline}</h2><p className="mt-4 text-ink-2">{p.tagline}</p></div>
+          <div className="case-feature-list"><h3 className="text-sm font-bold text-ink-2">Core functionality</h3><ul>{story.features.map((feature) => <li key={feature}><span aria-hidden>↳</span>{feature}</li>)}</ul></div>
+        </div>
+        {!details && <figure className="case-standalone-image mt-5"><div className="case-illustration"><MotionImage src={projectCover(p.slug)} alt={`Conceptual illustration of ${p.name.toLowerCase()}`} width={1200} height={800} sizes="(min-width: 900px) 70vw, 92vw" /></div><figcaption className="mt-2 text-sm text-ink-3">AI-generated project illustration</figcaption></figure>}
+      </section>}
+
       {wallDetection && (
         <div className="shell">
           <section id="wall-scan" aria-labelledby="wall-scan-title" className="py-10 md:py-14">
-            <h2 id="wall-scan-title" className="h2 mb-5">Live floor-plan wall detection</h2>
+            <h2 id="wall-scan-title" className="h2 mb-2">Sample floor-plan wall detection</h2>
+            <p className="mb-5 text-ink-2">A browser exercise using a generated floor plan and a classical image-processing scan.</p>
             <ExperimentHost slug="floorplan-vision" />
           </section>
         </div>
@@ -188,7 +211,8 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
 
       <section id="preview" aria-labelledby="preview-title" data-theme={projectGround[p.slug] === "ice" ? "light" : "dark"} data-ground={projectGround[p.slug]} className="py-10 md:py-14">
         <div className="shell">
-          <h2 id="preview-title" className="h3 mb-6">Interactive preview</h2>
+          <h2 id="preview-title" className="h3 mb-2">Interactive preview</h2>
+          <p className="mb-6 text-sm text-ink-2">Illustrative workflow using sample data.</p>
           <ProjectVisual slug={p.slug} />
         </div>
       </section>
@@ -204,7 +228,7 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
               </div>
               <figure>
                 <div className="case-illustration">
-                  <Image src={details.illustration} alt={details.alt} width={1200} height={800} sizes="(min-width: 1024px) 47vw, 100vw" className="h-auto w-full" />
+                  <MotionImage src={projectCover(p.slug)} alt={details.alt} width={1200} height={800} sizes="(min-width: 1024px) 47vw, 100vw" className="h-auto w-full" />
                 </div>
                 <figcaption className="mt-2 text-sm text-ink-3">AI-generated illustration</figcaption>
               </figure>
@@ -370,7 +394,7 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-sm text-ink-3">Lab experiments use synthetic data and are labelled as computation, simulation or precomputed examples. None connect to employer systems.</p>
+            <p className="mt-4 text-sm text-ink-3">These standalone sample demos demonstrate techniques from the case study using independent browser code.</p>
           </Section>
         )}
 

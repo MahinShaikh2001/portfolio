@@ -20,8 +20,8 @@ export type LabExperiment = {
 };
 
 export const labModeLabel: Record<LabMode, string> = {
-  computed: "Real computation in your browser",
-  simulated: "Educational simulation with synthetic data",
+  computed: "Calculation performed in your browser",
+  simulated: "Workflow simulated with sample data",
   precomputed: "Precomputed example",
 };
 
@@ -91,7 +91,7 @@ export const experiments: LabExperiment[] = [
     name: "Voice pipeline",
     area: "Voice",
     modes: ["computed", "simulated"],
-    summary: "See a live waveform, transcribe with your browser's speech recognition where supported, route the text, and hear a synthesised reply.",
+    summary: "Explore microphone waveform visualisation, browser speech recognition where supported, text routing and synthesised replies.",
     explains: "The speech-to-text → reasoning → text-to-speech loop behind voice-note assistants.",
     projects: ["home-service-agents"],
     limitations: "Uses browser speech APIs, not Deepgram. The microphone is only used after you allow it, and nothing is recorded or uploaded by this site. In some browsers (e.g. Chrome) speech recognition itself is processed by the browser vendor's online service.",
@@ -118,10 +118,10 @@ export const experiments: LabExperiment[] = [
   },
   {
     slug: "floorplan-vision",
-    name: "Live floor-plan wall detection",
+    name: "Floor-plan wall detection demo",
     area: "Computer vision",
     modes: ["precomputed", "computed"],
-    summary: "Run a live wall scan on a synthetic raster, adjust detection thresholds, compare precision and recall, and preview training augmentations.",
+    summary: "Scan a generated floor plan in your browser, adjust detection thresholds, compare example detections and preview training augmentations.",
     explains: "How dark-run detection identifies walls and how a separate object-detection evaluation measures precision and recall.",
     projects: ["floorplan-cv"],
     limitations: "The classical scan is computed locally. The object-detection metrics view uses precomputed examples and synthetic ground truth.",
@@ -154,7 +154,7 @@ export const experiments: LabExperiment[] = [
     summary: "Drag routers, switch between reference and detected walls, then inspect coverage and estimate a probe position from three readings.",
     explains: "How the extracted walls affect coverage, router placement and position estimates.",
     projects: ["indoor-positioning", "floorplan-cv"],
-    limitations: "The lab uses a simplified path-loss model, fixed per-wall loss and simulated signal readings. It does not measure radio signals from real devices.",
+    limitations: "The demo uses a simplified path-loss model, fixed per-wall loss and simulated signal readings. It does not measure radio signals from real devices.",
   },
   {
     slug: "fuel-anomaly",

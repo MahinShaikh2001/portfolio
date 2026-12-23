@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { MotionImage } from "@/components/visuals/MotionImage";
 import Link from "next/link";
 import { PageHeader } from "@/components/site/PageHeader";
 import { experiments, labModeLabel } from "@/content/lab";
 import { getProject } from "@/content/projects";
+import { projectCover } from "@/content/showcase";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Interactive AI & ML lab — agents, RAG, KMeans, computer vision",
+  title: "Sample AI & ML demos — agents, retrieval, clustering, computer vision",
   description:
     "Interactive AI and machine learning demos: agentic tool execution, RAG, LLM fallback, OCR, HOG feature extraction, YOLO evaluation, and KMeans clustering.",
   path: "/lab",
@@ -18,9 +19,9 @@ export default function LabPage() {
   return (
     <>
       <PageHeader
-        title="The lab"
-        lede="Working experiments that recreate the engineering patterns behind my projects, using synthetic data only. Each one states whether it is real computation in your browser, an educational simulation or a precomputed example."
-        crumbs={[{ name: "Lab", path: "/lab" }]}
+        title="Interactive demos"
+        lede="Standalone educational examples that demonstrate techniques from my professional projects. Explore browser calculations, simulated workflows and precomputed examples."
+        crumbs={[{ name: "Demos", path: "/lab" }]}
       >
         <dl className="mt-10 grid max-w-3xl gap-4 border-t border-rule pt-6 text-sm sm:grid-cols-3">
           {Object.entries(labModeLabel).map(([k, v]) => (
@@ -30,26 +31,28 @@ export default function LabPage() {
             </div>
           ))}
         </dl>
+        <p className="mt-4 text-sm text-ink-2">These independent implementations use sample data or inputs you provide. Original employer applications are private.</p>
       </PageHeader>
       <div className="shell">
         <div className="grid gap-4 pb-10 md:grid-cols-2">
           <Link href="/lab/repair-workflow#experiment" className="lab-feature group">
-            <Image src="/images/repair-dispatch-illustration.webp" alt="" width={1200} height={800} loading="eager" sizes="(min-width: 768px) 45vw, 92vw" />
+            <MotionImage src={projectCover("home-service-agents")} alt="" width={1200} height={800} loading="eager" sizes="(min-width: 768px) 45vw, 92vw" />
             <span><strong>Post and dispatch a repair</strong><span aria-hidden>↗</span></span>
           </Link>
           <Link href="/lab/shortest-route#experiment" className="lab-feature group">
-            <Image src="/images/route-lab-illustration.webp" alt="" width={1200} height={800} loading="eager" sizes="(min-width: 768px) 45vw, 92vw" />
+            <MotionImage src={projectCover("shortest-route-planning")} alt="" width={1200} height={800} loading="eager" sizes="(min-width: 768px) 45vw, 92vw" />
             <span><strong>Recalculate a route</strong><span aria-hidden>↗</span></span>
           </Link>
         </div>
         <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="h2">All experiments</h2>
+          <h2 className="h2">All sample demos</h2>
           <Link className="link" href="/lab/floorplan-vision#experiment">Run the floor-plan wall scan <span aria-hidden>↗</span></Link>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {experiments.map((e) => (
             <li key={e.slug} className="rounded-xl border border-rule bg-bg-2">
-              <a href={`/lab/${e.slug}`} className="group flex h-full flex-col gap-3 rounded-xl p-5 transition-colors hover:bg-bg-3">
+              <a href={`/lab/${e.slug}`} className="group flex h-full flex-col gap-3 overflow-hidden rounded-xl p-5 transition-colors hover:bg-bg-3">
+                <span className="relative -mx-5 -mt-5 mb-1 block aspect-[1.9] overflow-hidden bg-bg-3"><MotionImage src={projectCover(e.projects[0] ?? "hog-features")} alt="" fill sizes="(min-width: 1280px) 31vw, (min-width: 640px) 47vw, 92vw" className="object-cover" /></span>
                 <span>
                   <span className="h3 block group-hover:text-signal">{e.name}</span>
                   <span className="text-sm text-ink-3">{e.area}</span>
@@ -61,7 +64,7 @@ export default function LabPage() {
                       {m}
                     </span>
                   ))}
-                  <span className="ml-auto text-sm text-ink group-hover:text-signal" aria-hidden>Open demo ↗</span>
+                  <span className="ml-auto text-sm text-ink group-hover:text-signal" aria-hidden>Try example ↗</span>
                 </span>
               </a>
             </li>

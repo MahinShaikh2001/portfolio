@@ -58,7 +58,7 @@ export function CommandPalette() {
         keywords: `${p.tech.join(" ")} ${p.domains.join(" ")}`,
         run: go(`/projects/${p.slug}`),
       })),
-      ...experiments.map((e) => ({ id: `lab-${e.slug}`, group: "Lab experiments", label: e.name, hint: e.area, keywords: e.summary, run: go(`/lab/${e.slug}`) })),
+      ...experiments.map((e) => ({ id: `lab-${e.slug}`, group: "Sample demos", label: e.name, hint: e.area, keywords: `demo lab ${e.summary}`, run: go(`/lab/${e.slug}`) })),
       ...articles.map((a) => ({ id: `art-${a.slug}`, group: "Writing", label: a.title, hint: a.status === "draft" ? "Draft" : undefined, keywords: a.topics.join(" "), run: go(`/articles/${a.slug}`) })),
       ...skills.map((s) => ({
         id: `skill-${s.name}`,

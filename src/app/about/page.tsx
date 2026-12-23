@@ -6,9 +6,9 @@ import { profile, pillars, education } from "@/content/profile";
 import { pageMeta, profilePageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "About — Applied AI Engineer in Ahmedabad, India",
+  title: "About — AI & ML Engineer in Bilimora, India",
   description:
-    "Mohamad Mahin Shaikh builds production LLM applications, agentic workflows, RAG systems and computer vision as reliable Python/FastAPI services. About three years of experience; open to remote roles.",
+    "Mohamad Mahin Shaikh builds production LLM applications, agentic workflows, RAG systems and computer vision as reliable Python/FastAPI services. 3+ years of experience; open to remote roles.",
   path: "/about",
 });
 

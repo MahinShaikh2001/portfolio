@@ -96,10 +96,11 @@ export function runCommand(raw: string): TermResult {
     case "architecture":
     case "arch":
       return { lines: [{ text: "Opening the architecture explorer…", tone: "ok" }], navigate: "/architecture" };
+    case "demos":
     case "lab":
       return {
         lines: [
-          { text: "Interactive experiments (open lab/<slug>):", tone: "signal" },
+          { text: "Sample demos (open lab/<slug>):", tone: "signal" },
           ...experiments.map((e) => ({ text: `  ${e.slug.padEnd(24)} ${e.name}`, href: `/lab/${e.slug}` })),
         ],
       };
@@ -118,7 +119,7 @@ export function runCommand(raw: string): TermResult {
       };
     case "open":
     case "cd": {
-      const target = arg.toLowerCase().replace(/^\//, "");
+      const target = arg.toLowerCase().replace(/^\//, "").replace(/^demos(?=\/|$)/, "lab");
       if (target.startsWith("lab/")) {
         const e = experiments.find((x) => x.slug === target.slice(4));
         if (e) return { lines: [{ text: `Opening ${e.name}…`, tone: "ok" }], navigate: `/lab/${e.slug}` };

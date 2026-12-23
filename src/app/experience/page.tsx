@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Experience — AI/ML Engineer at Impero and Uffizio",
   description:
-    "About three years of applied AI/ML engineering: GenAI and agentic systems at Impero (Dec 2025–present) and applied ML, RAG and computer vision at Uffizio (Dec 2023–Dec 2025).",
+    "AI/ML engineering since December 2023: GenAI and agentic systems at Impero (Dec 2025–present) and applied ML, RAG and computer vision at Uffizio (Dec 2023–Dec 2025).",
   path: "/experience",
 });
 
@@ -19,7 +19,7 @@ export default function ExperiencePage() {
     <>
       <PageHeader
         title="Experience"
-        lede="About three years of production AI work, from telematics analytics and computer vision to agentic assistants and document intelligence."
+        lede="3+ years of AI/ML engineering, from telematics analytics and computer vision to agentic assistants and document intelligence."
         crumbs={[{ name: "Experience", path: "/experience" }]}
       />
       <div data-theme="light" data-ground="ice" className="py-12">

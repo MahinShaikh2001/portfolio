@@ -13,7 +13,6 @@ function Loading() {
 
 // Each experiment is its own chunk, loaded only on its own page.
 const registry: Record<string, ComponentType> = {
-  "engineering-workbench": dynamic(() => import("./experiments/engineering-workbench"), { ssr: false, loading: Loading }),
   "repair-workflow": dynamic(() => import("./experiments/repair-workflow"), { ssr: false, loading: Loading }),
   "agentic-simulator": dynamic(() => import("./experiments/agentic-simulator"), { ssr: false, loading: Loading }),
   "rag-playground": dynamic(() => import("./experiments/rag-playground"), { ssr: false, loading: Loading }),
@@ -33,7 +32,10 @@ const registry: Record<string, ComponentType> = {
   "analytics-builder": dynamic(() => import("./experiments/analytics-builder"), { ssr: false, loading: Loading }),
 };
 
-export function ExperimentHost({ slug }: { slug: string }) {
+const Workbench = dynamic(() => import("./experiments/engineering-workbench"), { ssr: false, loading: Loading });
+
+export function ExperimentHost({ slug, projectSlug }: { slug: string; projectSlug?: string }) {
+  if (slug === "engineering-workbench") return <Workbench projectSlug={projectSlug} />;
   const C = registry[slug];
   if (!C) return <p className="text-fail">This experiment is not available.</p>;
   return <C />;

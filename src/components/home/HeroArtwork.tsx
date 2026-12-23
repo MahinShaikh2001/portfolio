@@ -1,15 +1,17 @@
 "use client";
 
 import { motion, useSpring, useTransform } from "motion/react";
-import Image from "next/image";
-import { useEffect, useRef } from "react";
-import { useReducedMotion } from "@/lib/prefs";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { setMotion, useReducedMotion } from "@/lib/prefs";
+import { NeuralCore } from "./NeuralCore";
 
 const spring = { stiffness: 94, damping: 22, mass: 0.65 };
 
 export function HeroArtwork() {
   const artwork = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const [shape, setShape] = useState<"network" | "inference">("network");
   const x = useSpring(0, spring);
   const y = useSpring(0, spring);
   const lightX = useTransform(x, (value) => value * 3.5);
@@ -44,16 +46,29 @@ export function HeroArtwork() {
   }, [reduced, x, y]);
 
   return (
-    <div ref={artwork} className="hero-art" aria-hidden="true">
+    <div ref={artwork} className="hero-art" data-theme="dark">
       <motion.div className="hero-artwork-layer" style={{ x, y }}>
-        <Image src="/images/blue-studio-hero.webp" alt="" fill preload sizes="(min-width: 860px) 49vw, 92vw" />
+        <NeuralCore mode={shape} />
       </motion.div>
-      <motion.div className="hero-artwork-light" style={{ x: lightX, y: lightY }}>
+      <motion.div aria-hidden className="hero-artwork-light" style={{ x: lightX, y: lightY }}>
         <div />
       </motion.div>
-      <div className="hero-atmosphere">
+      <div className="hero-atmosphere" aria-hidden>
         <div className="hero-light-sweep" />
       </div>
+      <div className="hero-scene-tools">
+        <div className="hero-shape-switch" role="group" aria-label="Neural visualisation">
+          <button type="button" aria-pressed={shape === "network"} onClick={() => setShape("network")}>Neural network</button>
+          <button type="button" aria-pressed={shape === "inference"} onClick={() => setShape("inference")}>Inference flow</button>
+        </div>
+        <button type="button" className="hero-motion-toggle" onClick={() => setMotion(reduced ? "full" : "reduced")}>{reduced ? "Play animation" : "Pause animation"}</button>
+      </div>
+      <div className="neural-scene-caption" aria-hidden>
+        <span className="neural-crosshair">+</span>
+        <span>{shape === "network" ? "Graph topology" : "Input / hidden / output"}</span>
+        <span className="neural-crosshair">+</span>
+      </div>
+      <div className="hero-art-caption"><div><span className="hero-art-label">Interactive visualisation</span><p>{shape === "network" ? "Neural connectivity" : "Signal propagation"}</p></div><Link href="/lab" className="hero-art-link">Explore demos <span aria-hidden>↗</span></Link></div>
     </div>
   );
 }

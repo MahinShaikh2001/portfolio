@@ -409,17 +409,17 @@ export const flagships: Flagship[] = [
     slug: "telematics-rag",
     kind: "flagship",
     name: "Fleet Diagnostics with Retrieval",
-    tagline: "Retrieval-augmented vehicle support grounded in documentation and live telemetry",
+    tagline: "Retrieval-augmented vehicle support grounded in documentation and vehicle telemetry",
     company: "Uffizio",
     period: "Dec 2023 – Dec 2025",
     pillars: ["genai", "data"],
     domains: ["RAG / Retrieval", "Conversational AI", "Telematics"],
     tech: ["FastAPI", "OpenAI embeddings / GPT", "Apache Cassandra", "scikit-learn", "FuzzyWuzzy", "BeautifulSoup", "cloudscraper"],
     problem:
-      "Support questions about vehicles mix product knowledge (“what does this error code mean?”) with live state (“why is this truck reporting it right now?”). Documentation alone cannot answer the second; raw telemetry alone cannot answer the first.",
+      "Support questions about vehicles mix product knowledge (“what does this error code mean?”) with recent vehicle readings (“why is this truck reporting it?”). Answering both requires documentation and telemetry.",
     contributions: [
       "Built a knowledge base from multithreaded documentation scraping, OpenAI embedding generation and cosine-similarity retrieval.",
-      "Integrated live telemetry from Cassandra rolling seven-day device tables, including fuzzy vehicle-number-to-IMEI mapping, device-string/IO parsing, latitude/longitude decoding and error-code explanation.",
+      "Integrated recent telemetry from Cassandra rolling seven-day device tables, including fuzzy vehicle-number-to-IMEI mapping, device-string/IO parsing, latitude/longitude decoding and error-code explanation.",
       "Engineered a stateful conversational agent with per-user memory, TTL expiry, token budgeting, thread-safe locking, small-talk detection and error-context carry-over for follow-up troubleshooting.",
     ],
     implementation: [
@@ -430,7 +430,7 @@ export const flagships: Flagship[] = [
       { title: "Separate evidence paths", body: "The archive contains a conversational API and a messaging integration with shared retrieval patterns. The assistant can answer documentation-only questions without a telemetry lookup, while vehicle diagnostics use the resolved device and decoded records." },
     ],
     challenges: [
-      { title: "Two kinds of truth", body: "Static documentation and live telemetry have to be combined in one answer without confusing them." },
+      { title: "Two kinds of evidence", body: "The assistant combines static documentation and recent telemetry while preserving the distinction between them." },
       { title: "Concurrent users", body: "Shared in-process memory needs locking and expiry to stay correct and bounded." },
     ],
     decisions: [
@@ -445,7 +445,7 @@ export const flagships: Flagship[] = [
     metrics: [{ label: "Telemetry window", value: "7 days", note: "Rolling device tables in Apache Cassandra", source: "detailed" }],
     skills: ["RAG", "Embeddings", "Cosine similarity", "Web scraping", "Apache Cassandra", "Fuzzy matching", "Conversation memory", "Concurrency", "FastAPI"],
     architecture: {
-      caption: "Simplified public view combining document retrieval with live telemetry.",
+      caption: "Simplified public view combining document retrieval with vehicle telemetry.",
       nodes: [
         { id: "docs", label: "Documentation", kind: "actor", x: 0, y: 0, role: "Product and device documentation sources." },
         { id: "scrape", label: "Parallel scraper", kind: "service", x: 1, y: 0, role: "Multithreaded scraping and chunking.", tech: ["BeautifulSoup", "cloudscraper"] },
@@ -536,7 +536,7 @@ export const flagships: Flagship[] = [
       ],
     },
     labLinks: [
-      { slug: "floorplan-vision", label: "Live floor-plan wall detection" },
+      { slug: "floorplan-vision", label: "Sample floor-plan wall detection" },
       { slug: "indoor-positioning", label: "Router placement heatmap" },
     ],
     teamNote: "Built at Uffizio. The public browser example uses a fictional floor plan.",

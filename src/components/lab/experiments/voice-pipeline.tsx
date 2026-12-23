@@ -321,7 +321,7 @@ export default function VoicePipeline() {
                 Start microphone
               </Button>
             )}
-            {listening && <span className="text-sm text-signal">live</span>}
+            {listening && <span className="text-sm text-signal">Listening</span>}
           </div>
           <p aria-live="polite" className="text-sm text-ink-2">
             {micMsg}
@@ -331,7 +331,7 @@ export default function VoicePipeline() {
             width={800}
             height={160}
             role="img"
-            aria-label={listening ? "Live microphone waveform and spectrum" : "Microphone visualiser, idle"}
+            aria-label={listening ? "Microphone waveform and spectrum" : "Microphone visualiser, idle"}
             className="h-auto w-full rounded-md border border-rule bg-bg"
           />
           {interim && (

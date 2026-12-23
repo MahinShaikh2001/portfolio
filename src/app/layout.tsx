@@ -7,13 +7,15 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Overlays } from "@/components/site/Overlays";
 import { personJsonLd } from "@/lib/seo";
+import { engineeringKeywords } from "@/content/showcase";
 
-const manrope = localFont({
-  src: "./fonts/manrope-latin.woff2",
-  variable: "--font-manrope",
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  variable: "--font-inter",
   display: "swap",
-  weight: "200 800",
+  weight: "100 900",
 });
+const spaceGrotesk = localFont({ src: "./fonts/space-grotesk-latin.woff2", variable: "--font-space-grotesk", display: "swap", weight: "300 700" });
 const mono = localFont({
   src: "./fonts/jetbrains-mono-latin.woff2",
   variable: "--font-jetbrains",
@@ -24,10 +26,11 @@ const mono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${profile.name} — Applied AI Engineer, Agentic AI and RAG`,
+    default: `${profile.name} — AI & ML Engineer | Generative AI, Deep Learning and RAG`,
     template: `%s — ${profile.name}`,
   },
   description: profile.seoDescription,
+  keywords: engineeringKeywords,
   applicationName: "Mahin — Intelligence in Motion",
   authors: [{ name: profile.name, url: SITE_URL }],
   creator: profile.name,
@@ -35,22 +38,22 @@ export const metadata: Metadata = {
   openGraph: {
     type: "profile",
     siteName: "Mahin — Intelligence in Motion",
-    title: `${profile.name} — Applied AI Engineer`,
+    title: `${profile.name} — ${profile.title}`,
     description: profile.seoDescription,
     url: "/",
     locale: "en_US",
     firstName: "Mohamad Mahin",
     lastName: "Shaikh",
   },
-  twitter: { card: "summary_large_image", title: `${profile.name} — Applied AI Engineer`, description: profile.seoDescription },
+  twitter: { card: "summary_large_image", title: `${profile.name} — ${profile.title}`, description: profile.seoDescription },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#111827" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f8f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1423" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f4f7" },
   ],
   colorScheme: "dark light",
 };
@@ -59,8 +62,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="light"
-      className={`${manrope.variable} ${mono.variable} antialiased`}
+      data-theme="dark"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${mono.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

@@ -123,7 +123,7 @@ test("Ask Mahin is reachable from the phone header and its full-page fallback", 
 
 test("homepage trace runs and reflects runtime decisions with reduced motion", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Try a live demo" }).click();
+  await page.getByRole("link", { name: "Explore sample demos" }).click();
   await expect(page).toHaveURL(/#demo$/);
   const permissions = page.getByText("See how an assistant checks permissions", { exact: true });
   await permissions.click();
