@@ -2,113 +2,190 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ask, SUGGESTED, type AskAnswer } from "@/lib/ask";
+import { ask, SUGGESTED, type AskMessage, type ChatAnswer } from "@/lib/ask";
 import { closeOverlay, peekAskSeed } from "@/lib/overlays";
 import { cx } from "@/components/ui/controls";
 import { isReducedMotion } from "@/lib/prefs";
 
-type Turn = { q: string; a: AskAnswer };
+type Turn = { q: string; a: ChatAnswer | null };
+
+const starters = [
+  { title: "Agentic AI", question: "What has Mahin built with agentic AI?" },
+  { title: "Technical deep dive", question: "How does Mahin's floor-plan wall-detection project work?" },
+  { title: "Project portfolio", question: "Give me an overview of his most important projects." },
+  { title: "Hiring & experience", question: "What is Mahin's experience, technical skill set and availability?" },
+];
+
+function AIAvatar() {
+  return <span className="ask-avatar" aria-hidden="true"><span>AI</span></span>;
+}
 
 export function AskMahin({ standalone = false }: { standalone?: boolean }) {
-  // The panel mounts only while open, so a seeded question is answered on first render.
   const [turns, setTurns] = useState<Turn[]>(() => {
     const seed = standalone ? null : peekAskSeed();
-    return seed?.trim() ? [{ q: seed, a: ask(seed) }] : [];
+    return seed?.trim() ? [{ q: seed.trim().slice(0, 1200), a: null }] : [];
   });
   const [value, setValue] = useState("");
-  const endRef = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState<number | null>(null);
+  const scroll = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const pending = turns.at(-1)?.a === null;
 
-  function send(q: string) {
-    if (!q.trim()) return;
-    setTurns((t) => [...t, { q, a: ask(q) }]);
+  function send(question: string) {
+    const q = question.trim().slice(0, 1200);
+    if (!q || pending) return;
+    setTurns(previous => [...previous, { q, a: null }]);
     setValue("");
+    input.current?.focus();
   }
 
   useEffect(() => {
-    const el = endRef.current;
-    if (turns.length) el?.scrollTo({ top: el.scrollHeight, behavior: isReducedMotion() ? "auto" : "smooth" });
+    const turn = turns.at(-1);
+    if (!turn || turn.a) return;
+    const controller = new AbortController();
+    const messages: AskMessage[] = turns.slice(-6).flatMap(t => [
+      { role: "user" as const, content: t.q },
+      ...(t.a ? [{ role: "assistant" as const, content: t.a.text.slice(0, 6000) }] : []),
+    ]);
+    async function complete() {
+      let answer: ChatAnswer;
+      try {
+        const response = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages }),
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("Assistant request failed");
+        answer = await response.json() as ChatAnswer;
+      } catch {
+        if (controller.signal.aborted) return;
+        answer = { ...ask(turn!.q), mode: "local", followUps: SUGGESTED.slice(0, 3), notice: "Connection unavailable. Showing a portfolio knowledge-base answer." };
+      }
+      if (!controller.signal.aborted) {
+        setTurns(current => current.at(-1) === turn ? [...current.slice(0, -1), { q: turn!.q, a: answer }] : current);
+      }
+    }
+    void complete();
+    return () => controller.abort();
   }, [turns]);
 
-  return (
-    <div className={cx("flex flex-col", standalone ? "min-h-[26rem] sm:max-h-[70dvh]" : "max-h-[min(76dvh,640px)]")}>
-      <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4">
-        <div>
-          {!standalone && <h2 className="text-lg font-medium">Ask Mahin AI</h2>}
-          <p className="mt-0.5 max-w-[56ch] text-sm text-ink-3">
-            A local knowledge assistant. It retrieves answers from this site&apos;s own content with keyword ranking (BM25). It does not use a language model, and nothing you type leaves your browser.
-          </p>
-        </div>
-        {!standalone && (
-          <div className="flex shrink-0 flex-col items-end gap-2">
-            <button type="button" onClick={closeOverlay} className="min-h-9 rounded-full border border-rule px-3 text-sm text-ink-2 hover:text-ink">Close</button>
-            <Link href="/ask" onClick={closeOverlay} className="link text-xs">Full page</Link>
-          </div>
-        )}
-      </div>
+  useEffect(() => {
+    const el = scroll.current;
+    if (!turns.length || !el) return;
+    const lastTurn = el.querySelectorAll(".ask-turn").item(turns.length - 1);
+    const top = pending || !lastTurn ? el.scrollHeight
+      : el.scrollTop + lastTurn.getBoundingClientRect().top - el.getBoundingClientRect().top - 12;
+    el.scrollTo({ top, behavior: isReducedMotion() ? "auto" : "smooth" });
+  }, [turns, pending]);
 
-      <div ref={endRef} className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-5" aria-live="polite">
+  function clear() {
+    setTurns([]);
+    setValue("");
+    setCopied(null);
+    input.current?.focus();
+  }
+
+  function stop() {
+    setValue(turns.at(-1)?.q ?? "");
+    setTurns(current => current.slice(0, -1));
+    input.current?.focus();
+  }
+
+  async function copyAnswer(index: number, text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(index);
+    } catch {
+      setCopied(null);
+    }
+  }
+
+  const followUps = turns.at(-1)?.a?.followUps ?? [];
+
+  return (
+    <div className={cx("ask-shell", standalone ? "ask-standalone" : "ask-modal")}>
+      <header className="ask-header">
+        <AIAvatar />
+        <div className="min-w-0 flex-1">
+          <h2 className="ask-title">Ask Mahin AI</h2>
+          <p className="ask-subtitle">Portfolio assistant <span aria-hidden="true">·</span> Grounded in project evidence</p>
+        </div>
+        <div className="ask-header-actions">
+          <button type="button" onClick={clear} disabled={!turns.length} className="ask-quiet">New chat</button>
+          {!standalone && <button type="button" onClick={closeOverlay} className="ask-quiet">Close</button>}
+        </div>
+      </header>
+
+      <div ref={scroll} className="ask-conversation" role="log" aria-label="Conversation" aria-live="polite">
         {turns.length === 0 && (
-          <div>
-            <p className="text-ink-2">Try one of these:</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {SUGGESTED.map((s) => (
-                <li key={s}>
-                  <button type="button" onClick={() => send(s)} className="rounded-full border border-rule px-3.5 py-2 text-left text-sm text-ink-2 hover:border-signal hover:text-ink">
-                    {s}
-                  </button>
-                </li>
+          <div className="ask-welcome">
+            <div className="ask-welcome-mark"><AIAvatar /></div>
+            <h3>What would you like to know?</h3>
+            <p>Explore Mahin&apos;s AI engineering work, technical decisions, skills or career. Ask a follow-up to go deeper.</p>
+            <div className="ask-starters">
+              {starters.map(({ title, question }) => (
+                <button key={title} type="button" onClick={() => send(question)} className="ask-starter">
+                  <strong>{title} <span aria-hidden="true">↗</span></strong>
+                  <span>{question}</span>
+                </button>
               ))}
-            </ul>
+            </div>
           </div>
         )}
-        {turns.map((t, i) => (
-          <div key={i} className="space-y-3">
-            <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-bg-3 px-4 py-2.5 text-ink">{t.q}</p>
-            <div className={cx("max-w-[92%] space-y-3", !t.a.grounded && "text-ink-2")}>
-              {t.a.text.split("\n\n").map((p, j) => (
-                <p key={j} className="leading-relaxed text-ink-2">
-                  {p}
-                </p>
-              ))}
-              {t.a.sources.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 text-sm">
-                  <span className="text-ink-3">Evidence:</span>
-                  {t.a.sources.map((s) => (
-                    <Link key={s.href + s.title} href={s.href} onClick={closeOverlay} className="rounded-full border border-rule px-2.5 py-1 text-ink-2 hover:border-signal hover:text-ink">
-                      {s.title}
-                    </Link>
-                  ))}
-                </div>
-              )}
+        {turns.map((turn, index) => (
+          <div key={index} className="ask-turn">
+            <div className="ask-user-row">
+              <p className="ask-user-message">{turn.q}</p>
+              <span className="ask-user-avatar" aria-hidden="true">You</span>
+            </div>
+            <div className="ask-response-row">
+              <AIAvatar />
+              <div className="ask-response">
+                <div className="ask-response-heading"><strong>Ask Mahin</strong>{turn.a && <span className="ask-mode">{turn.a.mode === "ai" ? "AI answer" : "Portfolio answer"}</span>}</div>
+                {!turn.a ? (
+                  <p className="ask-thinking" role="status"><span aria-hidden="true"><i /><i /><i /></span> Finding relevant project information…</p>
+                ) : (
+                  <>
+                    <div className="ask-answer">{turn.a.text}</div>
+                    {turn.a.notice && <p className="ask-notice">{turn.a.notice}</p>}
+                    {turn.a.sources.length > 0 && (
+                      <div className="ask-references">
+                        <p>Sources</p>
+                        <div className="ask-source-list">
+                          {turn.a.sources.map(s => <Link key={s.href + s.title} href={s.href} onClick={standalone ? undefined : closeOverlay} className="ask-source">{s.title} <span aria-hidden="true">↗</span></Link>)}
+                        </div>
+                      </div>
+                    )}
+                    <button type="button" className="ask-copy" onClick={() => void copyAnswer(index, turn.a!.text)}>{copied === index ? "Copied" : "Copy answer"}</button>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         ))}
+        {!pending && followUps.length > 0 && (
+          <div className="ask-followups">
+            <p>Continue exploring</p>
+            {followUps.map((q, index) => <button key={q + index} type="button" onClick={() => send(q)}>{q} <span aria-hidden="true">↗</span></button>)}
+          </div>
+        )}
       </div>
 
-      <form
-        className="flex gap-2 border-t border-rule p-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          send(value);
-        }}
-      >
-        <label htmlFor="ask-input" className="sr-only">
-          Your question
-        </label>
-        <input
-          id="ask-input"
-          data-autofocus
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          placeholder="Ask about skills, projects, experience…"
-          className="min-h-11 min-w-0 flex-1 rounded-full border border-rule bg-bg-2 px-4 text-ink outline-none placeholder:text-ink-3 focus:border-signal"
-          maxLength={300}
-          autoComplete="off"
-        />
-        <button type="submit" className="min-h-11 rounded-full bg-signal px-5 font-medium text-signal-ink disabled:opacity-40" disabled={!value.trim()}>
-          Ask
-        </button>
-      </form>
+      <div className="ask-composer">
+        <form className="ask-form" onSubmit={event => { event.preventDefault(); send(value); }}>
+          <label htmlFor="ask-input" className="sr-only">Your question</label>
+          <input ref={input} id="ask-input" data-autofocus value={value} onChange={event => setValue(event.target.value)}
+            placeholder="Ask a question or follow up…" maxLength={1200} autoComplete="off" />
+          {pending
+            ? <button type="button" onClick={stop} className="ask-send ask-stop">Stop</button>
+            : <button type="submit" className="ask-send" disabled={!value.trim()}>Ask <span aria-hidden="true">↑</span></button>}
+        </form>
+        <div className="ask-disclosure">
+          <span>AI answers use Groq and public portfolio content. <Link href="/privacy" onClick={standalone ? undefined : closeOverlay}>Privacy</Link></span>
+          {!standalone && <Link href="/ask" onClick={closeOverlay}>Full page ↗</Link>}
+        </div>
+      </div>
     </div>
   );
 }

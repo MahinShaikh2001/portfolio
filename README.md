@@ -2,8 +2,8 @@
 
 Interactive portfolio for **Mohamad Mahin Shaikh**, Applied AI Engineer (Ahmedabad, India; open to
 remote roles). The site presents five case studies, four additional ML contributions, ten archive-backed projects and components, two further project overviews, an evidence-linked skills
-graph, eighteen browser-based AI/ML lab experiments, an architecture explorer, articles, and a local
-"Ask Mahin" assistant. None of it needs a backend, an API key or paid services.
+graph, browser-based AI/ML lab experiments, an architecture explorer, articles, and the conversational
+"Ask Mahin" assistant. The assistant uses a Next.js server endpoint and Groq when configured, with local retrieval as a fallback.
 
 ## Stack
 
@@ -65,8 +65,10 @@ server instead: `BASE_URL=http://localhost:3000 npx playwright test`.
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | **Yes, for production** | Absolute origin (e.g. `https://example.com`) used for canonical URLs, Open Graph, JSON-LD, `sitemap.xml` and `robots.txt`. Defaults to `http://localhost:3000`. |
+| `GROQ_API_KEY` | For AI answers | Server-only Groq API credential. Store in `.env.local` for development or the hosting provider's secret environment settings. |
+| `GROQ_MODEL` | Optional | Defaults to `openai/gpt-oss-120b`; the assistant can fall back to `openai/gpt-oss-20b`. |
 
-No other environment variables or secrets exist.
+Restart the development server after adding the key. In Vercel, set the same variable for the deployment environment and redeploy. Never prefix the key with `NEXT_PUBLIC_` or commit it. Missing credentials, provider failures and rate limits produce clearly labeled local portfolio answers.
 
 ## Project structure
 
@@ -99,11 +101,10 @@ and `noindex`. Ask Mahin indexes the same content, so answers update automatical
 
 ## Privacy and confidentiality
 
-- The only downloadable résumé is `public/resume/Mohamad-Mahin-Shaikh-Resume.pdf`, a redacted copy of
-  the current official résumé with the phone number removed and project names anonymized in
-  the text layer and rendered preview. Original files
-  are kept outside the app in `../private/source/` and are not under version control.
-- No phone number appears anywhere on the site. Ask Mahin declines personal questions.
+- The downloadable résumé is the current owner-supplied PDF at
+  `public/resume/Mohamad-Mahin-Shaikh-Resume.pdf`, with matching rendered previews. Other source
+  documents are kept outside the app in `../private/source/` and are not under version control.
+- Ask Mahin declines personal questions. AI requests send the question, recent conversation and public professional references to Groq; the portfolio does not persist chat history.
 - Lab demos run entirely in the browser on synthetic data and connect to nothing.
   The voice experiment uses the browser's Web Speech API only when the visitor presses record;
   some browsers send that audio to their vendor's speech service, which the experiment states.
@@ -113,13 +114,13 @@ Run the `privacy-check` skill (or follow `.claude/skills/privacy-check/SKILL.md`
 
 ## Deployment
 
-Not deployed yet. **Publishing requires the owner's approval.** The site is fully static apart from
-Partial Prerendering shells, so any Next.js-capable host works.
+The portfolio uses Next.js static pages, Partial Prerendering shells and a server-side AI endpoint.
+Use a Next.js-capable host to enable Ask Mahin.
 
 **Vercel (simplest)**
 1. Push the repo to a private GitHub repository.
 2. Import it in Vercel; framework preset "Next.js"; no build settings to change.
-3. Set `NEXT_PUBLIC_SITE_URL` to the final domain for Production, then deploy.
+3. Set `NEXT_PUBLIC_SITE_URL` to the final domain and `GROQ_API_KEY` for AI assistant answers in Production, then deploy.
 4. Add the custom domain; check `/sitemap.xml`, `/robots.txt` and a link preview.
 
 **Any Node host**

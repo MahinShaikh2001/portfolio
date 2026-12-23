@@ -38,7 +38,7 @@ export default function ContactPage() {
       <div className="contact-resources">
         <article><span className="contact-resource-icon" aria-hidden>in</span><h2>LinkedIn</h2><p>Connect and explore my professional experience.</p><a href={profile.linkedin} target="_blank" rel="me noopener" className="link">Open LinkedIn profile ↗</a></article>
         <article><span className="contact-resource-icon" aria-hidden>↓</span><h2>Résumé</h2><p>My skills, experience and engineering background.</p><a href={profile.resumePath} download className="link">Download résumé (PDF) ↗</a></article>
-        <article><span className="contact-resource-icon" aria-hidden>✳</span><h2>Ask Mahin</h2><p>Explore my portfolio through the local AI-style assistant.</p><AskButton label="Ask a question" className="link" /></article>
+        <article><span className="contact-resource-icon" aria-hidden>✳</span><h2>Ask Mahin</h2><p>Explore my portfolio through a conversational AI assistant with project references.</p><AskButton label="Ask a question" className="link" /></article>
       </div>
     </div>
   );
