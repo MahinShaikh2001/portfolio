@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./folio.css";
 import { profile, SITE_URL } from "@/content/profile";
 import { PREFS_SCRIPT } from "@/lib/prefs";
 import { SiteHeader } from "@/components/site/SiteHeader";

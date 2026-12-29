@@ -16,7 +16,7 @@ export function useCanvasScene(draw: (frame: SceneFrame) => void, interaction = 
     const ctx = element?.getContext("2d");
     if (!element || !ctx) return;
     let width = 0, height = 0, ratio = 1, frame = 0, previous = 0;
-    let visible = true;
+    let visible = false;
     const target = { x: 0, y: 0 };
     const pointer = { x: 0, y: 0 };
 
@@ -29,7 +29,7 @@ export function useCanvasScene(draw: (frame: SceneFrame) => void, interaction = 
     function tick(now: number) {
       frame = requestAnimationFrame(tick);
       // A lower frame rate for the small previews keeps several visible cards responsive.
-      if (previous && now - previous < (interaction ? 15 : 30)) return;
+      if (previous && now - previous < (interaction ? 32 : 48)) return;
       elapsed.current += previous ? Math.min((now - previous) / 1000, .1) : 0;
       previous = now;
       pointer.x += (target.x - pointer.x) * .045;
@@ -40,17 +40,17 @@ export function useCanvasScene(draw: (frame: SceneFrame) => void, interaction = 
       cancelAnimationFrame(frame);
       previous = 0;
       if (visible && !reduced && !document.hidden) frame = requestAnimationFrame(tick);
-      else paint();
+      else if (visible) paint();
     }
     function resize() {
       if (!element) return;
       const bounds = element.getBoundingClientRect();
       width = bounds.width;
       height = bounds.height;
-      ratio = Math.min(window.devicePixelRatio || 1, 1.75);
+      ratio = Math.min(window.devicePixelRatio || 1, interaction ? 1.6 : 1.35);
       element.width = Math.round(width * ratio);
       element.height = Math.round(height * ratio);
-      paint();
+      if (visible) paint();
     }
     function move(event: PointerEvent) {
       if (!element || event.pointerType === "touch") return;
@@ -59,7 +59,7 @@ export function useCanvasScene(draw: (frame: SceneFrame) => void, interaction = 
       target.y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
     }
     function reset() { target.x = 0; target.y = 0; }
-    const region = element.closest("section") ?? element;
+    const region = element.closest("figure") ?? element;
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); });
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(element);
@@ -70,7 +70,6 @@ export function useCanvasScene(draw: (frame: SceneFrame) => void, interaction = 
       region.addEventListener("pointerleave", reset);
     }
     resize();
-    update();
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();

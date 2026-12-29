@@ -6,10 +6,10 @@ import { AskButton } from "./AskButton";
 
 export function CareerSection() {
   return (
-    <section aria-labelledby="career-title" className="career-editorial border-t border-rule py-14 md:py-20">
+    <section aria-labelledby="career-title" className="career-editorial py-14 md:py-20">
       <div className="shell">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <div><p className="section-eyebrow">Career</p><h2 id="career-title" className="h1">Where I&apos;ve worked</h2></div>
+          <div><h2 id="career-title" className="h1">Where I&apos;ve worked</h2></div>
           <Link href="/experience" className="editorial-link py-2">Full experience <span aria-hidden>↗</span></Link>
         </div>
         <div className="career-work-list mt-7">
@@ -28,10 +28,10 @@ export function CareerSection() {
 
 export function Closing() {
   return (
-    <section aria-labelledby="contact-title" data-theme="dark" className="home-contact-band py-12 md:py-16">
+    <section aria-labelledby="contact-title" className="home-contact-band py-12 md:py-16">
       <div className="shell">
-        <h2 id="contact-title" className="display">Let&apos;s work together</h2>
-        <div className="mt-12 grid gap-8 border-t-2 border-ink pt-7 lg:grid-cols-[1.4fr_0.6fr] lg:gap-20">
+        <h2 id="contact-title" className="display">Get in touch</h2>
+        <div className="mt-6 grid gap-8 border-t border-rule pt-7 lg:grid-cols-[1.4fr_0.6fr] lg:gap-20">
           <div>
             <CopyEmail large />
             <div className="mt-8 flex flex-wrap gap-3">

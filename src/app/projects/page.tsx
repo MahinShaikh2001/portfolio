@@ -15,7 +15,7 @@ export default function ProjectsPage() {
     <>
       <PageHeader
         title="Projects"
-        lede="Professional AI/ML, GenAI and data engineering projects from my work at Impero and Uffizio. Explore my role, implementation and outcomes."
+        lede="At Impero, I build messaging agents and document search services. At Uffizio, I worked on fleet analytics, retrieval and computer vision."
         crumbs={[{ name: "Projects", path: "/projects" }]}
       />
       <ProjectExplorer />

@@ -19,7 +19,7 @@ export default function ExperiencePage() {
     <>
       <PageHeader
         title="Experience"
-        lede="3+ years of AI/ML engineering, from telematics analytics and computer vision to agentic assistants and document intelligence."
+        lede="I started in vehicle analytics and computer vision at Uffizio. Today I build messaging assistants and document processing APIs at Impero."
         crumbs={[{ name: "Experience", path: "/experience" }]}
       />
       <div data-theme="light" data-ground="ice" className="py-12">

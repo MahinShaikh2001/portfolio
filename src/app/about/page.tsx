@@ -13,10 +13,10 @@ export const metadata: Metadata = pageMeta({
 });
 
 const principles = [
-  ["The model proposes; the system decides.", "LLMs are excellent interpreters and planners. Execution belongs to code that validates, authorises and can be tested."],
-  ["Reliability is a feature.", "Deduplication, idempotency, retries, fallbacks and tests are what turn a demo into something a business can run on."],
+  ["Validate a proposed action.", "A language model can extract the visit time from a voice note. I let the booking service check whether that time is still available before confirming it."],
+  ["Check for duplicate requests.", "A messaging platform can resend a webhook. I check for duplicate events before creating a job and make the write safe to retry."],
   ["Show where the system struggles.", "For floor plans, I explain which walls the model tends to miss and make the highlights easy to review on the original drawing."],
-  ["Ship the boring parts well.", "Queues, progress tracking, auth and API contracts decide whether an AI feature survives contact with real users."],
+  ["Make failed jobs recoverable.", "For a long document, I queue the work, return a job ID and expose progress through the API. A retry can continue without keeping a request open."],
 ];
 
 export default function AboutPage() {
@@ -31,11 +31,10 @@ export default function AboutPage() {
             <h1 className="h1">{profile.name}</h1>
             <div className="mt-7 max-w-[58ch] space-y-5 text-ink-2">
             <p className="text-[length:var(--step-1)] leading-snug text-ink">
-              I build production AI systems from {profile.location.city}, {profile.location.country}.
+              I’m based in {profile.location.city}, {profile.location.country}, and work on AI services for messaging and search.
             </p>
-            <p>{profile.summary}</p>
             <p>
-              At <Link href="/experience" className="link text-ink">Impero</Link> I build GenAI and agentic systems: WhatsApp assistants that do real marketplace work, and a document intelligence API that reads seven kinds of files through three LLM providers. Before that, at Uffizio, I worked across telematics analytics, retrieval-augmented support and computer vision, including training a YOLOv8x model for floor plans.
+              At <Link href="/experience" className="link text-ink">Impero</Link> I work on two services: WhatsApp assistants for quoting and booking repairs, and a document intelligence API that reads seven kinds of files through three LLM providers. Before that, at Uffizio, I worked across telematics analytics, retrieval-augmented support and computer vision, including training a YOLOv8x model for floor plans.
             </p>
             <p>
               I studied computer applications at {education[0].institution} (BCA and MCA, {education[0].start} to {education[0].end}). I speak English, Hindi and Gujarati. I&apos;m open to remote roles building applied AI in production.

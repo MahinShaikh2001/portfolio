@@ -39,9 +39,9 @@ export function SiteHeader() {
 
   return (
     <header className="site-nav fixed inset-x-0 top-0 z-50 border-b border-rule text-ink">
-      <div className="shell flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="site-wordmark group flex items-center gap-2.5 text-[1.05rem] font-medium tracking-tight">
-          <span className="font-semibold">Mahin<span className="text-signal">.</span></span>
+      <div className="shell flex h-16 items-center justify-between gap-2">
+        <Link href="/" className="site-wordmark group flex shrink-0 items-center gap-2">
+          <span className="brand-glyph" aria-hidden="true" /><span className="font-semibold">Mahin</span>
           <span className="sr-only">, home</span>
         </Link>
 
@@ -53,12 +53,12 @@ export function SiteHeader() {
                   href={n.href}
                   aria-current={isActive(n.href) ? "page" : undefined}
                   className={cx(
-                    "rounded-full px-3 py-2 text-[0.95rem] transition-colors",
+                    "rounded-md px-3 py-2 text-[0.95rem] transition-colors",
                     isActive(n.href) ? "text-ink" : "text-ink-2 hover:text-ink",
                   )}
                 >
                   {n.label}
-                  {isActive(n.href) && <span className="ml-1.5 inline-block h-1 w-1 rounded-full bg-signal align-middle" aria-hidden />}
+                  {isActive(n.href) && <span className="ml-1.5 inline-block h-1 w-1 rounded-md bg-signal align-middle" aria-hidden />}
                 </Link>
               </li>
             ))}
@@ -69,19 +69,19 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => openOverlay("palette")}
-            className="hidden min-h-10 items-center gap-3 rounded-full border border-rule px-3.5 text-sm text-ink-2 transition-colors hover:border-rule-strong hover:text-ink sm:inline-flex"
+            className="hidden min-h-11 items-center gap-3 rounded-md border border-rule px-3.5 text-sm text-ink-2 transition-colors hover:border-rule-strong hover:text-ink sm:inline-flex"
             aria-keyshortcuts="Control+K Meta+K"
           >
             Search
             <kbd className="font-mono text-[0.75rem] text-ink-3">Ctrl K</kbd>
           </button>
-          <button type="button" className="nav-theme-button hidden sm:inline-grid" aria-label={`Switch to ${nextTheme} theme`} onClick={() => setTheme(nextTheme)}>
+          <button type="button" className="nav-theme-button inline-grid" aria-label={`Switch to ${nextTheme} theme`} onClick={() => setTheme(nextTheme)}>
             <span aria-hidden>{theme === "light" ? "☾" : "☀"}</span>
           </button>
-          <AskButton className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-signal px-3 text-sm font-semibold text-signal-ink transition-opacity hover:opacity-85 sm:px-4" />
+          <AskButton className="header-assistant inline-flex min-h-11 items-center whitespace-nowrap rounded-md bg-signal px-3 text-sm font-semibold text-signal-ink transition-opacity hover:opacity-85 sm:px-4" />
           <button
             type="button"
-            className="inline-flex min-h-10 items-center rounded-full border border-rule px-4 text-sm min-[1150px]:hidden"
+            className="inline-flex min-h-11 items-center rounded-md border border-rule px-3 text-sm min-[1150px]:hidden"
             onClick={() => setMenuOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
@@ -103,20 +103,20 @@ export function SiteHeader() {
       >
         <div className="shell flex h-16 items-center justify-between">
           <span className="font-medium">Mahin</span>
-          <button type="button" className="min-h-10 rounded-full border border-rule px-4 text-sm" onClick={() => setMenuOpen(false)}>
+          <button type="button" className="min-h-10 rounded-md border border-rule px-4 text-sm" onClick={() => setMenuOpen(false)}>
             Close
           </button>
         </div>
         <nav aria-label="Mobile" className="shell pb-8 pt-4">
           <div className="flex flex-wrap gap-2 pb-5">
-            <AskButton beforeOpen={closeMenu} className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-bg" />
-            <button type="button" className="min-h-11 rounded-full border border-rule px-5" onClick={() => openMenuAction("palette")}>
+            <AskButton beforeOpen={closeMenu} className="inline-flex min-h-11 items-center rounded-md bg-ink px-5 text-bg" />
+            <button type="button" className="min-h-11 rounded-md border border-rule px-5" onClick={() => openMenuAction("palette")}>
               Search
             </button>
-            <button type="button" className="min-h-11 rounded-full border border-rule px-5" onClick={() => openMenuAction("terminal")}>
+            <button type="button" className="min-h-11 rounded-md border border-rule px-5" onClick={() => openMenuAction("terminal")}>
               Terminal
             </button>
-            <button type="button" className="min-h-11 rounded-full border border-rule px-5" onClick={() => setTheme(nextTheme)}>
+            <button type="button" className="min-h-11 rounded-md border border-rule px-5" onClick={() => setTheme(nextTheme)}>
               {nextTheme === "dark" ? "Dark theme" : "Light theme"}
             </button>
           </div>
@@ -126,7 +126,7 @@ export function SiteHeader() {
                 <li key={n.href} className="border-b border-rule">
                   <Link href={n.href} className="flex items-center justify-between py-4 text-[1.9rem] tracking-tight" onClick={() => setMenuOpen(false)}>
                     {n.label}
-                    {isActive(n.href) && n.href !== "/" && <span className="h-2 w-2 rounded-full bg-signal" aria-hidden />}
+                    {isActive(n.href) && n.href !== "/" && <span className="h-2 w-2 rounded-md bg-signal" aria-hidden />}
                   </Link>
                 </li>
               ),

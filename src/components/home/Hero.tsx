@@ -1,40 +1,30 @@
 import { profile } from "@/content/profile";
-import { allProjects } from "@/content/projects";
-import { skills } from "@/content/skills";
 import { HeroArtwork } from "./HeroArtwork";
 
-const coreExpertise = ["Agentic AI", "Large language models", "RAG & hybrid retrieval", "Machine learning", "Deep learning", "Computer vision", "Python / FastAPI", "Multimodal AI", "Data engineering"];
-
 export function Hero() {
+  const [first, ...rest] = profile.name.split(" ");
   return (
-    <section aria-labelledby="hero-title" className="hero editorial-hero" data-theme="dark">
-      <div className="hero-field" aria-hidden="true"><i /><i /><i /><i /></div>
+    <section aria-labelledby="hero-title" className="folio-hero">
       <div className="shell hero-content">
         <div className="hero-copy">
-          <p className="hero-role">{profile.availability}</p>
-          <h1 id="hero-title" className="hero-headline">{profile.name}</h1>
-          <p className="hero-statement">AI &amp; ML <span>Engineer<span className="hero-title-dot">.</span></span></p>
-          <p className="hero-summary">I build intelligent systems that learn, reason and act, from LLM-powered agents and computer vision to scalable Python APIs and data pipelines.</p>
+          <p className="hero-role">{profile.title} <span aria-hidden>/</span> {profile.experienceLabel}</p>
+          <h1 id="hero-title" className="hero-headline">{first}<br /> {rest.join(" ")}</h1>
+          <p className="hero-summary">
+            I build WhatsApp agents for booking repairs, retrieval systems for fleet diagnostics, and vision models that read floor plans.
+          </p>
           <div className="hero-actions">
-            <a href="#work" className="hero-primary">View case studies <span aria-hidden>↓</span></a>
-            <a href="#demo" className="hero-lab">Explore sample demos <span aria-hidden>↓</span></a>
-            <a href="#skill-showcase" className="hero-lab">Explore skills <span aria-hidden>↓</span></a>
+            <a href="#work" className="btn btn-solid">View case studies <span aria-hidden>↓</span></a>
+            <a href={profile.resumePath} download className="btn btn-line">Download résumé <span aria-hidden>↓</span></a>
           </div>
+          <p className="hero-location"><span>{profile.availability}</span> · {profile.location.city}, {profile.location.country}</p>
         </div>
         <HeroArtwork />
       </div>
-      <div className="shell hero-capabilities">
-        <div><strong>{profile.experienceLabel.replace(" years", "")}</strong><span>Years in AI/ML engineering</span></div>
-        <div><strong>{allProjects.length}</strong><span>Projects & contributions</span></div>
-        <div><strong>{skills.length}+</strong><span>Technical skills</span></div>
-        <div className="hero-credentials"><p>{profile.location.city}, {profile.location.region}, {profile.location.country}</p><a href={profile.resumePath} download>Download résumé <span aria-hidden>↗</span></a></div>
-      </div>
-      <div className="expertise-ribbon" role="group" aria-label="Core technical expertise">
-        <div className="expertise-ribbon-track">
-          <ul>{coreExpertise.map((term) => <li key={term}>{term}</li>)}</ul>
-          <ul aria-hidden="true">{coreExpertise.map((term) => <li key={term}>{term}</li>)}</ul>
-        </div>
-      </div>
+      <nav className="shell hero-index" aria-label="On this page">
+        <a href="#demo">Explore sample demos <span aria-hidden>↓</span></a>
+        <a href="#skill-showcase">Explore skills <span aria-hidden>↓</span></a>
+        <a href="#career-title">Experience <span aria-hidden>↓</span></a>
+      </nav>
     </section>
   );
 }

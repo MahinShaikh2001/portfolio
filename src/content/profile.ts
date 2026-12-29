@@ -31,9 +31,9 @@ export const profile = {
     { name: "Hindi", level: "Native" },
     { name: "Gujarati", level: "Native" },
   ],
-  headline: "Building AI systems that learn, reason and act.",
+  headline: "AI engineering for messaging, search and computer vision.",
   summary:
-    "AI/ML engineer with 3+ years of experience building production-oriented LLM applications, agentic workflows and Python backend services. I have delivered WhatsApp AI assistants, multi-provider document intelligence, RAG systems and applied computer vision, with a focus on safe tool execution, retrieval, asynchronous processing and API reliability.",
+    "I have 3+ years of experience in AI/ML engineering. I write Python and FastAPI services for WhatsApp agents, document processing and retrieval-augmented generation. My computer vision work includes training a detector to identify walls on floor plans.",
   summarySource: "current" as Source,
   seoDescription:
     "AI & ML engineer in Bilimora, Gujarat, India. Explore machine learning, deep learning, computer vision, agentic AI, RAG, document intelligence and Python/FastAPI case studies.",

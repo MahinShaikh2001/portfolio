@@ -18,7 +18,7 @@ export default function ArticlesPage() {
     <>
       <PageHeader
         title="Engineering writing"
-        lede="Notes on making AI systems behave. Published pieces are finished; drafts are working notes and are marked as such."
+        lede="Engineering notes on retrieval, agent permissions and computer vision. Drafts are labelled."
         crumbs={[{ name: "Writing", path: "/articles" }]}
       />
       <div className="shell">

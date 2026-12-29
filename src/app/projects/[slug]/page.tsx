@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { MotionImage } from "@/components/visuals/MotionImage";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allProjects, flagships, getProject, projectDemoHref, projectOutcomes, type Contribution } from "@/content/projects";
@@ -82,7 +82,7 @@ function ContributionPage({ project }: { project: Contribution }) {
       </PageHeader>
       <div className="shell">
         <section className="contribution-showcase" aria-label="Project workflow illustration">
-          <figure className="contribution-cover"><MotionImage src={projectCover(project.slug)} alt={`Conceptual illustration of ${project.name.toLowerCase()}`} width={1200} height={800} sizes="(min-width: 900px) 48vw, 92vw" /><figcaption>AI-generated project illustration</figcaption></figure>
+          <figure className="contribution-cover"><Image src={projectCover(project.slug)} alt={`Conceptual illustration of ${project.name.toLowerCase()}`} width={1200} height={800} sizes="(min-width: 900px) 48vw, 92vw" /><figcaption>AI-generated project illustration</figcaption></figure>
           <WorkflowPreview steps={workflow.steps} output={workflow.output} />
         </section>
         <Section id="summary" title="What it does">
@@ -181,6 +181,7 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
             <li><a className="link inline-block py-2" href="#preview">Interactive preview</a></li>
             {details && <li><a className="link inline-block py-2" href="#example">Worked example</a></li>}
             {engineering && <li><a className="link inline-block py-2" href="#engineering">Engineering walkthrough</a></li>}
+            <li><a className="link inline-block py-2" href="#decisions">Trade-offs</a></li>
             {p.labLinks.length > 0 && <li><a className="link inline-block py-2" href="#lab">More demos</a></li>}
           </ul>
         </nav>
@@ -191,7 +192,7 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
           <div><p className="work-kicker">{story.label}</p><h2 id="capabilities-title" className="h2 mt-3">{story.headline}</h2><p className="mt-4 text-ink-2">{p.tagline}</p></div>
           <div className="case-feature-list"><h3 className="text-sm font-bold text-ink-2">Core functionality</h3><ul>{story.features.map((feature) => <li key={feature}><span aria-hidden>↳</span>{feature}</li>)}</ul></div>
         </div>
-        {!details && <figure className="case-standalone-image mt-5"><div className="case-illustration"><MotionImage src={projectCover(p.slug)} alt={`Conceptual illustration of ${p.name.toLowerCase()}`} width={1200} height={800} sizes="(min-width: 900px) 70vw, 92vw" /></div><figcaption className="mt-2 text-sm text-ink-3">AI-generated project illustration</figcaption></figure>}
+        {!details && <figure className="case-standalone-image mt-5"><div className="case-illustration"><Image src={projectCover(p.slug)} alt={`Conceptual illustration of ${p.name.toLowerCase()}`} width={1200} height={800} sizes="(min-width: 900px) 70vw, 92vw" /></div><figcaption className="mt-2 text-sm text-ink-3">AI-generated project illustration</figcaption></figure>}
       </section>}
 
       {wallDetection && (
@@ -228,7 +229,7 @@ async function CaseStudyPageBody({ params }: { params: Promise<{ slug: string }>
               </div>
               <figure>
                 <div className="case-illustration">
-                  <MotionImage src={projectCover(p.slug)} alt={details.alt} width={1200} height={800} sizes="(min-width: 1024px) 47vw, 100vw" className="h-auto w-full" />
+                  <Image src={projectCover(p.slug)} alt={details.alt} width={1200} height={800} sizes="(min-width: 1024px) 47vw, 100vw" className="h-auto w-full" />
                 </div>
                 <figcaption className="mt-2 text-sm text-ink-3">AI-generated illustration</figcaption>
               </figure>

@@ -15,7 +15,7 @@ export default function ArchitecturePage() {
     <>
       <PageHeader
         title="Architecture explorer"
-        lede="Simplified, public-safe views of five systems. Select any component to see what it is responsible for, what flows in and out, and which reliability mechanism protects it."
+        lede="Select a component to inspect its inputs, outputs and failure handling. The five diagrams simplify the original systems for public review."
         crumbs={[{ name: "Architecture", path: "/architecture" }]}
       />
       <ArchitectureExplorer />

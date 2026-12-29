@@ -246,10 +246,17 @@ const walls = PLAN_A.walls.map(({ x, y, w, h }) => w >= h
   ? { a: { x: x / 5, y: (y + h / 2) * 12 / 64 }, b: { x: (x + w) / 5, y: (y + h / 2) * 12 / 64 } }
   : { a: { x: (x + w / 2) / 5, y: y * 12 / 64 }, b: { x: (x + w / 2) / 5, y: (y + h) * 12 / 64 } });
 const routers = [{ x: 3, y: 3 }, { x: 11, y: 4 }, { x: 17, y: 9 }];
-const coverage = coverageGrid(20, 12, .5, routers, walls);
+
 const location = { x: 8.5, y: 8 };
-const estimated = estimatePosition(20, 12, routers.map(router => ({ router, power: rssi(router, location, walls) })), walls, DEFAULT_RADIO, .5);
+function buildIndoorSample() {
+  const coverage = coverageGrid(20, 12, .5, routers, walls);
+  const estimated = estimatePosition(20, 12, routers.map(router => ({ router, power: rssi(router, location, walls) })), walls, DEFAULT_RADIO, .5);
+  return { coverage, estimated };
+}
+let indoorSample: ReturnType<typeof buildIndoorSample> | undefined;
+
 function indoor(ctx: Context, t: number) {
+  const { coverage, estimated } = indoorSample ??= buildIndoorSample();
   const x = (value: number) => 90 + value * 23;
   const y = (value: number) => 32 + value * 23;
   coverage.values.forEach((power, i) => {

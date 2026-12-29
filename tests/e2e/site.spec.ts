@@ -30,29 +30,42 @@ test("home renders hero, project sections and career without errors", async ({ p
   expect(errors).toEqual([]);
 });
 
-test("hero artwork tracks the pointer and respects reduced motion", async ({ page }) => {
+test("illustration reacts to input, supports both networks and holds still when paused", async ({ page }) => {
   await page.goto("/");
-  const layer = page.locator(".hero-artwork-layer");
-  const light = page.locator(".hero-artwork-light");
-  await expect(light).toBeVisible();
-  await expect(page.locator(".hero-light-sweep")).toHaveCSS("animation-name", "hero-sweep");
-  const moveAcrossArtwork = async () => {
-    await page.mouse.move(930, 240);
-    await page.mouse.move(1310, 310, { steps: 8 });
-  };
-  await expect(async () => {
-    await moveAcrossArtwork();
-    await expect(layer).not.toHaveCSS("transform", "none", { timeout: 750 });
-  }).toPass();
-  await page.mouse.move(10, 2);
-  await expect(layer).toHaveCSS("transform", "none");
+  const art = page.locator(".drawing");
+  const canvas = art.locator("canvas");
+  const sample = () => canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());
+  await expect(art.getByRole("button", { name: "Wall scan" })).toHaveAttribute("aria-pressed", "true");
+  await expect(art.getByRole("link", { name: /Try the wall scan/ })).toHaveAttribute("href", "/projects/floorplan-cv#wall-scan");
+  const initial = await sample();
+  await art.hover({ position: { x: 90, y: 180 } });
+  await expect.poll(async () => (await sample()) !== initial).toBe(true);
+  for (const name of ["Neural network", "Inference flow", "Wall scan"]) {
+    const previous = await sample();
+    const action = art.getByRole("button", { name, exact: true });
+    await action.click();
+    await expect(action).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(async () => (await sample()) !== previous).toBe(true);
+  }
+  await art.getByRole("button", { name: "Pause animation" }).click();
+  await expect(art.getByRole("button", { name: "Play animation" })).toBeVisible();
+  await page.waitForTimeout(250);
+  const paused = await sample();
+  await page.mouse.move(1060, 286);
+  await page.waitForTimeout(300);
+  expect(await sample()).toEqual(paused);
+  await art.getByRole("button", { name: "Play animation" }).click();
+  await expect.poll(async () => (await sample()) !== paused).toBe(true);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await expect(light).toBeHidden();
-  await expect(page.locator(".hero-atmosphere")).toBeHidden();
-  await moveAcrossArtwork();
-  await expect(layer).toHaveCSS("transform", "none");
+  await expect(art.getByRole("button", { name: "Play animation" })).toBeVisible();
+  await page.waitForTimeout(350);
+  const still = await sample();
+  await page.mouse.move(1220, 315);
+  await page.waitForTimeout(300);
+  expect(await sample()).toEqual(still);
 });
 
 test("project previews loop in view and pause on the result", async ({ page }) => {
@@ -224,6 +237,25 @@ test("terminal runs content commands and refuses system commands", async ({ page
   await cmd.fill("sudo rm -rf /");
   await cmd.press("Enter");
   await expect(page.getByRole("log")).toContainText("Permission denied");
+});
+
+test("Stop restores the draft without submitting another assistant request", async ({ page }) => {
+  let requests = 0;
+  await page.route("**/api/ask", () => {
+    // Hold the response so cancellation can be tested without a provider.
+    requests++;
+  });
+  await page.goto("/ask");
+  await page.locator('html[data-overlays="ready"]').waitFor();
+  const input = page.getByRole("textbox", { name: "Your question" });
+  await input.fill("Explain wall detection");
+  await input.press("Enter");
+  await expect.poll(() => requests).toBe(1);
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(input).toHaveValue("Explain wall detection");
+  await expect(input).toBeFocused();
+  await expect(page.getByRole("button", { name: "Ask", exact: true })).toBeEnabled();
+  expect(requests).toBe(1);
 });
 
 test("Ask Mahin answers with evidence and declines private questions", async ({ page }) => {

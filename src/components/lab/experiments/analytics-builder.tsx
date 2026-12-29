@@ -109,7 +109,7 @@ export default function AnalyticsBuilderExperiment() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex min-w-0 flex-col gap-6">
       <p className="text-ink-2">
         Pick a dataset, check how each column was typed, then compose formulas and run the report. Operations only accept columns of a compatible type.
       </p>
@@ -124,7 +124,7 @@ export default function AnalyticsBuilderExperiment() {
 
       <section aria-label="Detected column types" className="flex flex-col gap-2">
         <h3 className="text-sm text-ink-2">1 · Detected types</h3>
-        <div className="overflow-x-auto rounded-md border border-rule" tabIndex={0}>
+        <div className="min-w-0 overflow-x-auto rounded-md border border-rule" tabIndex={0}>
           <table className="w-full min-w-[560px] text-sm">
             <thead>
               <tr className="border-b border-rule text-left text-ink-3">
@@ -148,8 +148,8 @@ export default function AnalyticsBuilderExperiment() {
         </div>
       </section>
 
-      <section aria-label="Compose formulas" className="grid gap-5 lg:grid-cols-2">
-        <div className="flex flex-col gap-3">
+      <section aria-label="Compose formulas" className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-3">
           <h3 className="text-sm text-ink-2">2 · Compose a formula</h3>
           <div className="flex flex-col gap-1.5">
             <label htmlFor={opId} className="text-sm text-ink-2">
@@ -202,7 +202,7 @@ export default function AnalyticsBuilderExperiment() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-3">
           <h3 className="text-sm text-ink-2">3 · Report formulas</h3>
           {formulas.length === 0 && <p className="text-sm text-ink-3">No formulas yet. Add one on the left.</p>}
           <ol className="flex flex-col gap-1.5">
@@ -231,14 +231,14 @@ export default function AnalyticsBuilderExperiment() {
         </div>
       </section>
 
-      <section aria-label="Results" className="flex flex-col gap-3">
+      <section aria-label="Results" className="flex min-w-0 flex-col gap-3">
         <h3 className="text-sm text-ink-2">4 · Results</h3>
         <p aria-live="polite" className="text-sm text-ink-3">
           {ran ? `Computed ${ran.results.length} formula${ran.results.length === 1 ? "" : "s"} over ${dataset.rows.length} rows of ${dataset.label}.` : "Run the report to compute results."}
         </p>
         {ran && (
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-            <div className="overflow-x-auto rounded-md border border-rule" tabIndex={0}>
+          <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+            <div className="min-w-0 overflow-x-auto rounded-md border border-rule" tabIndex={0}>
               <table className="w-full min-w-[420px] text-sm">
                 <thead>
                   <tr className="border-b border-rule text-left text-ink-3">

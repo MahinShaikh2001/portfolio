@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 export default function AskPage() {
   return (
     <>
-      <PageHeader title="Ask Mahin" lede="Explore my AI engineering work in conversation, from high-level project summaries to implementation details." crumbs={[{ name: "Ask Mahin", path: "/ask" }]} />
+      <PageHeader title="Ask Mahin" lede="Ask about a project, a technical decision or my responsibilities on a team." crumbs={[{ name: "Ask Mahin", path: "/ask" }]} />
       <div className="shell pb-16">
         <section aria-label="Portfolio assistant" className="mx-auto max-w-5xl rounded-xl border border-rule bg-bg-2">
           <AskMahin standalone />

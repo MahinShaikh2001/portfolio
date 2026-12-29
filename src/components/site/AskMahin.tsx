@@ -86,7 +86,9 @@ export function AskMahin({ standalone = false }: { standalone?: boolean }) {
     input.current?.focus();
   }
 
-  function stop() {
+  function stop(event: React.MouseEvent<HTMLButtonElement>) {
+    // React switches this control back to submit before the browser handles the click.
+    event.preventDefault();
     setValue(turns.at(-1)?.q ?? "");
     setTurns(current => current.slice(0, -1));
     input.current?.focus();
@@ -183,7 +185,7 @@ export function AskMahin({ standalone = false }: { standalone?: boolean }) {
         </form>
         <div className="ask-disclosure">
           <span>AI answers use Groq and public portfolio content. <Link href="/privacy" onClick={standalone ? undefined : closeOverlay}>Privacy</Link></span>
-          {!standalone && <Link href="/ask" onClick={closeOverlay}>Full page ↗</Link>}
+          {!standalone && <Link href="/ask" onClick={closeOverlay}>Full page <span aria-hidden>↗</span></Link>}
         </div>
       </div>
     </div>

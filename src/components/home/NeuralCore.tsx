@@ -7,7 +7,7 @@ type Point = { x: number; y: number; z: number };
 type ScreenPoint = Point & { scale: number };
 type Mode = "network" | "inference";
 const TAU = Math.PI * 2;
-const count = 460;
+const count = 220;
 
 const sphere = Array.from({ length: count }, (_, index): Point => {
   const y = 1 - 2 * (index + .5) / count;
@@ -17,7 +17,7 @@ const sphere = Array.from({ length: count }, (_, index): Point => {
 });
 const links = sphere.flatMap((point, i) =>
   sphere.map((other, j) => ({ j, distance: Math.hypot(point.x - other.x, point.y - other.y, point.z - other.z) }))
-    .filter(({ j, distance }) => j > i && distance < .225)
+    .filter(({ j, distance }) => j > i && distance < .31)
     .map(({ j }) => [i, j] as const),
 );
 const layerSizes = [5, 9, 11, 9, 5];
